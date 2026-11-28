@@ -279,8 +279,9 @@
 }
 
 .project.featured-project {
-  --panel-surface: var(--color-featured-surface);
-  --panel-border: var(--color-featured-border);
+  --panel-surface: var(--color-featured-green-surface);
+  --panel-border: var(--color-featured-green-border);
+  --project-icon-background: var(--color-entry-green-background);
 
   gap: 14px;
   min-height: 96px;
