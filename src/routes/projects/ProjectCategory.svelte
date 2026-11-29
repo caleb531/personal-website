@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Panel from '#routes/Panel.svelte';
   import Project from '#routes/projects/Project.svelte';
   import type { TransitionType } from '#routes/transitions.ts';
   import type { ProjectCategoryData, ProjectEntry } from '#routes/types.ts';
@@ -12,6 +13,9 @@
   }
 
   let { projects, category, transition }: Props = $props();
+
+  // The heading ID that gives the category section its accessible name
+  const headingId = $props.id();
 
   // Promote some projects to the top of the list
   const topProjectsSet = $derived(new Set(category.topProjects));
@@ -44,15 +48,23 @@
 </script>
 
 {#if sortedProjects.length}
-  <section class="project-category panel" transition:transition>
-    <div class="project-category-header">
-      <h3>{category.title}</h3>
+  <Panel
+    as="section"
+    class="project-category"
+    color={category.color}
+    aria-labelledby={headingId}
+    {transition}
+  >
+    {#snippet title()}
+      <h3 id={headingId}>{category.title}</h3>
+    {/snippet}
+    {#snippet headerMeta()}
       <span aria-hidden="true">{sortedProjects.length}</span>
-    </div>
+    {/snippet}
     <div class="project-category-listing">
       {#each sortedProjects as project (project.id)}
         <Project {project} {transition} />
       {/each}
     </div>
-  </section>
+  </Panel>
 {/if}

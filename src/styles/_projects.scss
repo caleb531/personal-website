@@ -150,22 +150,17 @@
 }
 
 .project-category {
-  --panel-surface: var(--color-category-surface);
-  --panel-border: var(--color-category-border);
   --panel-radius: 10px;
 
   margin-bottom: 15px;
 }
 
-.project-category-header {
+.project-category > .panel-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   padding: 12px 14px;
-  border-bottom: 1px solid var(--color-category-border);
-  border-radius: calc(var(--panel-radius) - 1px) calc(var(--panel-radius) - 1px) 0 0;
-  background: var(--color-category-heading);
   color: var(--color-text-muted);
   font-size: 0.875rem;
   font-weight: 700;
@@ -279,26 +274,11 @@
 }
 
 .project.featured-project {
-  --panel-surface: var(--color-featured-green-surface);
-  --panel-border: var(--color-featured-green-border);
-  --project-icon-background: var(--color-entry-green-background);
+  --project-icon-background: var(--panel-icon-surface);
 
   gap: 14px;
   min-height: 96px;
   padding: 14px;
-
-  // Repeat the accent colors in display order for groups with more cards
-  &:nth-child(3n + 1) {
-    --panel-surface: var(--color-featured-blue-surface);
-    --panel-border: var(--color-featured-blue-border);
-    --project-icon-background: var(--color-entry-blue-background);
-  }
-
-  &:nth-child(3n) {
-    --panel-surface: var(--color-featured-violet-surface);
-    --panel-border: var(--color-featured-violet-border);
-    --project-icon-background: var(--color-entry-violet-background);
-  }
 
   .entry-image {
     --project-icon-size: clamp(45px, 4.6vw, 66px);
@@ -330,7 +310,7 @@
 
   li {
     padding: 2px 6px;
-    border: 1px solid var(--color-featured-blue-border);
+    border: 1px solid var(--color-panel-blue-border);
     border-radius: 4px;
     color: var(--color-link);
     font-size: 0.75rem;

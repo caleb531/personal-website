@@ -15,22 +15,26 @@
       {
         "id": "games",
         "title": "Games",
+        "color": "green",
         "topProjects": ["connect-four", "inflection-point"]
       },
       {
         "id": "fun",
         "title": "Fun",
+        "color": "yellow",
         "topProjects": ["flip-book", "unscrambler", "painter"],
         "bottomProjects": ["until", "atom", "colorful-chips"]
       },
       {
         "id": "math",
         "title": "Math",
+        "color": "blue",
         "bottomProjects": ["sequencer", "flashmath"]
       },
       {
         "id": "tools",
         "title": "Tools / Productivity",
+        "color": "red",
         "topProjects": ["faith-dashboard", "workday-time-calculator", "bg-generator"],
         "bottomProjects": ["html-selector", "js-console"]
       }
@@ -39,17 +43,20 @@
       {
         "id": "programs",
         "title": "CLI Programs",
+        "color": "teal",
         "topProjects": ["imessage-conversation-analyzer", "cache-simulator", "dotfiles"],
         "bottomProjects": ["three-of-a-crime"]
       },
       {
         "id": "javascript-libraries",
         "title": "JavaScript Libraries",
+        "color": "orange",
         "topProjects": ["jcanvas", "youversion-suggest-api", "calc"]
       },
       {
         "id": "alfred",
         "title": "Alfred Workflows",
+        "color": "purple",
         "topProjects": [
           "youversion-suggest-alfred",
           "play-song",
@@ -60,29 +67,35 @@
       },
       {
         "id": "chrome",
-        "title": "Chrome Extensions"
+        "title": "Chrome Extensions",
+        "color": "green"
       },
       {
         "id": "raycast",
-        "title": "Raycast Extensions"
+        "title": "Raycast Extensions",
+        "color": "orange"
       },
       {
         "id": "computer-science",
         "title": "Computer Science",
+        "color": "teal",
         "topProjects": ["automata"],
         "bottomProjects": ["data-structure-visualizer"]
       },
       {
         "id": "rollup-plugins",
-        "title": "Rollup Plugins"
+        "title": "Rollup Plugins",
+        "color": "red"
       },
       {
         "id": "vscode",
-        "title": "VS Code Extensions"
+        "title": "VS Code Extensions",
+        "color": "blue"
       },
       {
         "id": "wordpress",
-        "title": "WordPress"
+        "title": "WordPress",
+        "color": "slate"
       }
     ]
   ]

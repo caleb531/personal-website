@@ -26,6 +26,18 @@
   --color-violet-900: #3b2f4a;
   --color-violet-600: #65527a;
   --color-violet-100: #ece2f6;
+  --color-red-900: #4d2c2a;
+  --color-red-600: #7c4a46;
+  --color-red-100: #f8e0de;
+  --color-orange-900: #48311f;
+  --color-orange-600: #765033;
+  --color-orange-100: #f5e3d7;
+  --color-yellow-900: #3d371a;
+  --color-yellow-600: #635a2d;
+  --color-yellow-100: #ece8d5;
+  --color-teal-900: #1b3d3d;
+  --color-teal-600: #306363;
+  --color-teal-100: #d6ecec;
   --color-black-alpha-28: rgb(0 0 0 / 28%);
 
   // Widen the same palette on displays that support Display P3
@@ -50,6 +62,18 @@
     --color-violet-900: oklch(0.3313 0.0493 303.6382);
     --color-violet-600: oklch(0.4742 0.0691 304.9796);
     --color-violet-100: oklch(0.9275 0.0297 308.781);
+    --color-red-900: oklch(0.335 0.05 24);
+    --color-red-600: oklch(0.465 0.069 24);
+    --color-red-100: oklch(0.926 0.027 24);
+    --color-orange-900: oklch(0.335 0.045 57);
+    --color-orange-600: oklch(0.465 0.066 57);
+    --color-orange-100: oklch(0.928 0.026 57);
+    --color-yellow-900: oklch(0.335 0.045 98);
+    --color-yellow-600: oklch(0.465 0.065 98);
+    --color-yellow-100: oklch(0.929 0.026 98);
+    --color-teal-900: oklch(0.335 0.04 195);
+    --color-teal-600: oklch(0.465 0.055 195);
+    --color-teal-100: oklch(0.927 0.024 195);
   }
 
   // Site surfaces, text, and interactive controls
@@ -73,19 +97,33 @@
   --color-hero-end: var(--color-slate-700);
   --color-hero-border: var(--color-slate-500);
   --color-portrait-border: var(--color-slate-300);
-  --color-category-surface: var(--color-card-background);
-  --color-category-heading: var(--color-card-background-subtle);
-  --color-category-border: var(--color-card-border);
   --color-menu-surface: var(--color-slate-900);
   --color-menu-border: var(--color-slate-500);
-  --color-featured-green-surface: var(--color-green-900);
-  --color-featured-green-border: var(--color-green-600);
-  --color-featured-blue-surface: var(--color-blue-900);
-  --color-featured-blue-border: var(--color-blue-600);
-  --color-featured-violet-surface: var(--color-violet-900);
-  --color-featured-violet-border: var(--color-violet-600);
   --color-entry-background: var(--color-slate-light);
-  --color-entry-blue-background: var(--color-blue-100);
-  --color-entry-green-background: var(--color-green-100);
-  --color-entry-violet-background: var(--color-violet-100);
+
+  // Body, border, and icon colors for each panel variant
+  --color-panel-slate-surface: var(--color-card-background);
+  --color-panel-slate-border: var(--color-card-border);
+  --color-panel-slate-icon: var(--color-entry-background);
+  --color-panel-blue-surface: var(--color-blue-900);
+  --color-panel-blue-border: var(--color-blue-600);
+  --color-panel-blue-icon: var(--color-blue-100);
+  --color-panel-green-surface: var(--color-green-900);
+  --color-panel-green-border: var(--color-green-600);
+  --color-panel-green-icon: var(--color-green-100);
+  --color-panel-purple-surface: var(--color-violet-900);
+  --color-panel-purple-border: var(--color-violet-600);
+  --color-panel-purple-icon: var(--color-violet-100);
+  --color-panel-red-surface: var(--color-red-900);
+  --color-panel-red-border: var(--color-red-600);
+  --color-panel-red-icon: var(--color-red-100);
+  --color-panel-orange-surface: var(--color-orange-900);
+  --color-panel-orange-border: var(--color-orange-600);
+  --color-panel-orange-icon: var(--color-orange-100);
+  --color-panel-yellow-surface: var(--color-yellow-900);
+  --color-panel-yellow-border: var(--color-yellow-600);
+  --color-panel-yellow-icon: var(--color-yellow-100);
+  --color-panel-teal-surface: var(--color-teal-900);
+  --color-panel-teal-border: var(--color-teal-600);
+  --color-panel-teal-icon: var(--color-teal-100);
 }

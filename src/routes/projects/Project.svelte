@@ -3,34 +3,33 @@
   import EntryDesc from '#routes/(entries)/EntryDesc.svelte';
   import EntryMain from '#routes/(entries)/EntryMain.svelte';
   import EntryTitle from '#routes/(entries)/EntryTitle.svelte';
-  import type { ProjectEntry } from '#routes/types.ts';
+  import Panel from '#routes/Panel.svelte';
+  import type { PanelColor, ProjectEntry } from '#routes/types.ts';
   import { getProjectTagLabels } from '#routes/projects/projectSearch.ts';
   import { noopTransition, type TransitionType } from '#routes/transitions.ts';
 
   // The project and its presentation within the gallery or archive
   interface Props {
     project: ProjectEntry;
-    isFeatured?: boolean;
+    // The featured panel color; archive rows leave this unset
+    panelColor?: PanelColor;
     transition?: TransitionType;
   }
 
-  // Featured cards stay in place while the archive animates search results
-  let { project, isFeatured = false, transition = noopTransition }: Props = $props();
+  // The card data, optional featured color, and archive row transition
+  let { project, panelColor, transition = noopTransition }: Props = $props();
 
   // The display labels for any tags assigned to this project
   const tags = $derived(getProjectTagLabels(project));
 </script>
 
-<Entry
-  type={isFeatured ? 'project featured-project panel' : 'project'}
-  id={project.id}
-  {transition}
->
+<!-- Both placements use the same content; the heading level follows its group -->
+{#snippet content(heading: 'h3' | 'h4')}
   <div class="entry-image">
     <img aria-hidden="true" src={project.iconUrl} alt="" width={80} height={80} loading="lazy" />
   </div>
   <EntryMain>
-    <EntryTitle href={project.direct_url} type={isFeatured ? 'h3' : 'h4'}>
+    <EntryTitle href={project.direct_url} type={heading}>
       {project.title}
     </EntryTitle>
 
@@ -48,4 +47,19 @@
       </ul>
     {/if}
   </EntryMain>
-</Entry>
+{/snippet}
+
+{#if panelColor}
+  <Panel
+    as="article"
+    class="entry project featured-project"
+    color={panelColor}
+    data-entry-id={project.id}
+  >
+    {@render content('h3')}
+  </Panel>
+{:else}
+  <Entry type="project" id={project.id} {transition}>
+    {@render content('h4')}
+  </Entry>
+{/if}

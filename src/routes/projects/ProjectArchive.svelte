@@ -4,7 +4,7 @@
   import ProjectCategory from '#routes/projects/ProjectCategory.svelte';
   import { filterProjects } from '#routes/projects/projectSearch.ts';
   import { noopTransition, projectFadeSlide } from '#routes/transitions.ts';
-  import type { ProjectEntry, ProjectGroups } from '#routes/types.ts';
+  import type { ProjectCategoryData, ProjectEntry, ProjectGroups } from '#routes/types.ts';
   import { groupBy } from 'es-toolkit';
   import { prefersReducedMotion } from 'svelte/motion';
   import MountObserver from '../MountObserver.svelte';
@@ -15,6 +15,9 @@
     title: string;
     description: string;
   }
+
+  // The categories in the order and columns configured in the project data
+  const categoriesByColumn = projectMetadata.categoriesByColumn as ProjectCategoryData[][];
 
   // The full catalog and the heading and description for this archive
   let { projects, title, description }: Props = $props();
@@ -67,7 +70,7 @@
     </p>
   </div>
   <div class="project-category-columns">
-    {#each projectMetadata.categoriesByColumn as categories, categoryIndex (categoryIndex)}
+    {#each categoriesByColumn as categories, categoryIndex (categoryIndex)}
       <div class="project-category-column">
         {#each categories as category (category.id)}
           <ProjectCategory

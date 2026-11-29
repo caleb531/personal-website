@@ -89,9 +89,9 @@
     cursor: pointer;
 
     &[aria-expanded='true'] {
-      border-color: var(--color-featured-blue-border);
-      background: var(--color-featured-blue-surface);
-      color: var(--color-entry-blue-background);
+      border-color: var(--color-panel-blue-border);
+      background: var(--color-panel-blue-surface);
+      color: var(--color-panel-blue-icon);
     }
 
     svg {
