@@ -195,11 +195,9 @@
 
   .entry-image {
     // Keep icon tiles square using the same dimensions in both placements
-    --project-icon-size: 40px;
-
+    --project-icon-size: 50px;
     width: var(--project-icon-size);
     height: var(--project-icon-size);
-    padding: calc(var(--project-icon-size) * 0.17);
     border-radius: 7px;
     background: var(--project-icon-background, var(--color-entry-background));
     box-shadow: none;
