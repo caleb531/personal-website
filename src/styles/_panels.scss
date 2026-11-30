@@ -1,8 +1,8 @@
 // Apply panel colors and shape without assigning a layout
 @mixin panel {
-  border: 1px solid var(--panel-border, var(--color-card-border));
+  border: 1px solid var(--panel-color-border, var(--color-card-border));
   border-radius: var(--panel-radius, 12px);
-  background: var(--panel-surface, var(--color-card-background));
+  background: var(--panel-color-surface, var(--color-card-background));
 }
 
 .panel {
@@ -12,10 +12,10 @@
 // Keep panel variants easy to override for custom surfaces like the hero
 @each $color in 'slate', 'gray', 'blue', 'green', 'purple', 'red', 'orange', 'yellow', 'teal' {
   .panel:where([data-panel-color='#{$color}']) {
-    --panel-surface: var(--color-panel-#{$color}-surface);
-    --panel-border: var(--color-panel-#{$color}-border);
-    --panel-icon-surface: var(--color-panel-#{$color}-icon);
-    --color-link: oklch(from var(--panel-border) calc(l * 5 / 3) c h);
+    --panel-color-surface: var(--color-panel-#{$color}-surface);
+    --panel-color-border: var(--color-panel-#{$color}-border);
+    --panel-color-icon-surface: var(--color-panel-#{$color}-icon);
+    --color-link: oklch(from var(--panel-color-border) calc(l * 5 / 3) c h);
   }
 }
 
@@ -23,11 +23,11 @@
   // Match the top corners inside the panel's one-pixel border
   --panel-header-radius: calc(var(--panel-radius, 12px) - 1px);
 
-  border-bottom: 1px solid var(--panel-border, var(--color-card-border));
+  border-bottom: 1px solid var(--panel-color-border, var(--color-card-border));
   border-radius: var(--panel-header-radius) var(--panel-header-radius) 0 0;
 
   // Lift the body color's lightness while keeping its chroma and hue
   background-color: oklch(
-    from var(--panel-surface, var(--color-card-background)) calc(l + 0.04) c h
+    from var(--panel-color-surface, var(--color-card-background)) calc(l + 0.04) c h
   );
 }

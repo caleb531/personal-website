@@ -199,7 +199,7 @@
     width: var(--project-icon-size);
     height: var(--project-icon-size);
     border-radius: 7px;
-    background: var(--panel-icon-surface, var(--color-entry-background));
+    background: var(--panel-color-icon-surface, var(--color-entry-background));
     box-shadow: none;
 
     img {
@@ -258,9 +258,9 @@
   }
 
   .entry-desc {
-    color: var(--panel-icon-surface);
+    color: var(--panel-color-icon-surface);
     // Use relative color syntax if available, with fallback to a static color
-    color: rgb(from var(--panel-icon-surface) r g b / 0.75);
+    color: rgb(from var(--panel-color-icon-surface) r g b / 0.75);
     font-size: 0.875rem;
     font-weight: var(--font-weight-normal);
     line-height: 1.3;

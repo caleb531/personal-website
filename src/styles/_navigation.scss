@@ -13,8 +13,8 @@
 }
 
 .site-header-nav-list {
-  --panel-surface: var(--color-menu-surface);
-  --panel-border: var(--color-menu-border);
+  --panel-color-surface: var(--color-menu-surface);
+  --panel-color-border: var(--color-menu-border);
 
   display: flex;
   align-items: center;

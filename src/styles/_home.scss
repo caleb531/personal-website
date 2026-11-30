@@ -2,8 +2,12 @@
 
 .home-intro {
   // The text takes the first column; the portrait spans both rows
-  --panel-surface: linear-gradient(110deg, var(--color-hero-start) 45%, var(--color-hero-end));
-  --panel-border: var(--color-hero-border);
+  --panel-color-surface: linear-gradient(
+    110deg,
+    var(--color-hero-start) 45%,
+    var(--color-hero-end)
+  );
+  --panel-color-border: var(--color-hero-border);
   --panel-radius: 18px;
 
   display: grid;
