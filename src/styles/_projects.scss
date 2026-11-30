@@ -199,7 +199,7 @@
     width: var(--project-icon-size);
     height: var(--project-icon-size);
     border-radius: 7px;
-    background: var(--project-icon-background, var(--color-entry-background));
+    background: var(--panel-icon-surface, var(--color-entry-background));
     box-shadow: none;
 
     img {
@@ -272,8 +272,6 @@
 }
 
 .project.featured-project {
-  --project-icon-background: var(--panel-icon-surface);
-
   gap: 14px;
   min-height: 96px;
   padding: 14px;
