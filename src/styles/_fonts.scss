@@ -1,6 +1,4 @@
 // Font variables
-@use 'sass:math';
-
 :root {
   // Basic font characteristics
   --font-family-sans-serif:
@@ -12,29 +10,40 @@
   --line-height-m: 1.4;
   --line-height-l: 1.5;
 
-  // Base font size
-  $font-size-base: 16px;
-  --font-size-base: #{$font-size-base};
-  @function px-to-rem($font-size) {
-    @return #{math.div($font-size, $font-size-base)}rem;
-  }
+  // Base type scale; names give the pixel size at a 16px root
+  --font-size-12: 0.75rem;
+  --font-size-14: 0.875rem;
+  --font-size-15: 0.9375rem;
+  --font-size-16: 1rem;
+  --font-size-17: 1.0625rem;
+  --font-size-18: 1.125rem;
+  --font-size-20: 1.25rem;
+  --font-size-22: 1.375rem;
+  --font-size-24: 1.5rem;
+  --font-size-26: 1.625rem;
+  --font-size-28: 1.75rem;
+  --font-size-34: 2.125rem;
+  --font-size-40: 2.5rem;
+  --font-size-46: 2.875rem;
+  --font-size-48: 3rem;
+  --font-size-52: 3.25rem;
 
-  // Generic font sizes
-  --font-size-xxxs: #{px-to-rem(12px)};
-  --font-size-xxs: #{px-to-rem(13px)};
-  --font-size-xs: #{px-to-rem(14px)};
-  --font-size-s: #{px-to-rem(15px)};
-  --font-size-m: 1rem;
-  --font-size-l: #{px-to-rem(17px)};
-  --font-size-xl: #{px-to-rem(18px)};
-  --font-size-xxl: #{px-to-rem(19px)};
-  --font-size-xxxl: #{px-to-rem(20px)};
+  // Shared text roles
 
-  // Element-specific font sizes
-  --font-size-p: #{px-to-rem(20px)};
-  --font-size-h4: #{px-to-rem(22px)};
-  --font-size-h3: #{px-to-rem(26px)};
-  --font-size-h2: #{px-to-rem(40px)};
-  --font-size-h1: #{px-to-rem(46px)};
-  --font-size-entry-desc: #{px-to-rem(18px)};
+  // Paragraphs and list items in page content
+  --font-size-prose: var(--font-size-20);
+  // Default first-level heading size
+  --font-size-h1: var(--font-size-46);
+  // Default second-level heading size
+  --font-size-h2: var(--font-size-40);
+  // Default third-level heading size
+  --font-size-h3: var(--font-size-26);
+  // Default fourth-level heading size
+  --font-size-h4: var(--font-size-22);
+  // Default fifth-level heading size
+  --font-size-h5: var(--font-size-16);
+  // Default sixth-level heading size
+  --font-size-h6: var(--font-size-15);
+  // The default size for descriptions in shared entries
+  --font-size-entry-desc: var(--font-size-18);
 }

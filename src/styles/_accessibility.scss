@@ -65,7 +65,7 @@ a.skip-to-main-content {
   border-radius: 10px;
   padding: var(--space-12) var(--space-20);
   background-color: var(--color-card-background);
-  font-size: 20px;
+  font-size: var(--font-size-20);
   font-weight: var(--font-weight-normal);
   text-decoration: none;
   color: var(--color-text);
@@ -95,5 +95,5 @@ a.skip-to-main-content {
   height: 1px;
   // Override the font-size:0 declaration on the <body> to ensure that the
   // Svelte announcer is visible in the accessibility tree
-  font-size: 1rem;
+  font-size: var(--font-size-16);
 }

@@ -17,7 +17,7 @@
   }
 }
 .website .entry-title {
-  font-size: var(--font-size-h4);
+  font-size: var(--font-size-22);
   @include layout(hybrid) {
     margin: var(--space-2) 0;
   }
@@ -37,16 +37,16 @@
 }
 .website-years {
   margin: 0;
-  font-size: var(--font-size-l);
+  font-size: var(--font-size-17);
   font-weight: var(--font-weight-normal);
 }
 .website-technologies {
   margin: 0;
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-14);
   font-weight: var(--font-weight-normal);
 }
 .website .entry-content p {
   margin-block: var(--space-10);
   line-height: normal;
-  font-size: var(--font-size-l);
+  font-size: var(--font-size-17);
 }

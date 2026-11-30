@@ -52,12 +52,12 @@
 
 .site-title {
   margin: 0;
-  font-size: 1.625rem;
+  font-size: var(--font-size-26);
   font-weight: var(--font-weight-normal);
   line-height: 1;
   letter-spacing: -0.03em;
 
   @include layout(hybrid) {
-    font-size: 1.375rem;
+    font-size: var(--font-size-22);
   }
 }

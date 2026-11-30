@@ -5,10 +5,14 @@
   border-top: 1px solid var(--color-card-border);
   padding-block: var(--space-20);
   text-align: center;
-  p,
-  small {
+  p {
     margin: 0;
-    font-size: var(--font-size-m);
+    font-size: var(--font-size-16);
+  }
+
+  // Use the same size as the surrounding footer text
+  small {
+    font-size: inherit;
   }
   .contact-link-list {
     display: flex;

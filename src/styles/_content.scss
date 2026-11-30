@@ -32,12 +32,12 @@ h4 {
 }
 
 h5 {
-  font-size: var(--font-size-m);
+  font-size: var(--font-size-h5);
   margin: var(--space-30) 0;
 }
 
 h6 {
-  font-size: var(--font-size-s);
+  font-size: var(--font-size-h6);
   margin: var(--space-32) 0;
 }
 
@@ -66,7 +66,7 @@ b {
 
 p {
   margin: 0;
-  font-size: var(--font-size-p);
+  font-size: var(--font-size-prose);
   line-height: var(--line-height-l);
   margin-top: var(--space-24);
   .page > &:first-child {
@@ -75,10 +75,6 @@ p {
   .page > &:last-child {
     margin-bottom: 0;
   }
-}
-
-small {
-  font-size: smaller;
 }
 
 ol,
@@ -92,7 +88,7 @@ ul {
 }
 
 li {
-  font-size: var(--font-size-p);
+  font-size: var(--font-size-prose);
 }
 
 nav ul,

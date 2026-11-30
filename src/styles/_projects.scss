@@ -12,7 +12,7 @@
 
   h2 {
     margin: 0;
-    font-size: 1.5rem;
+    font-size: var(--font-size-24);
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.02em;
@@ -21,18 +21,18 @@
   > p {
     margin: var(--space-4) 0 var(--space-12);
     color: var(--color-text-muted);
-    font-size: 1rem;
+    font-size: var(--font-size-16);
   }
 
   @include layout(hybrid) {
     margin-top: var(--space-20);
 
     h2 {
-      font-size: 1.375rem;
+      font-size: var(--font-size-22);
     }
 
     > p {
-      font-size: 0.875rem;
+      font-size: var(--font-size-14);
     }
   }
 }
@@ -74,7 +74,7 @@
 }
 
 .home-project-archive .project-archive-header h2 {
-  font-size: 2.125rem;
+  font-size: var(--font-size-34);
   font-weight: 750;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -82,7 +82,7 @@
   overflow-wrap: anywhere;
 
   @include layout(hybrid) {
-    font-size: 1.75rem;
+    font-size: var(--font-size-28);
   }
 }
 
@@ -93,10 +93,10 @@
 
 .home-project-archive .project-archive-description {
   color: var(--color-text-muted);
-  font-size: 1rem;
+  font-size: var(--font-size-16);
 
   @include layout(hybrid) {
-    font-size: 0.9375rem;
+    font-size: var(--font-size-15);
   }
 }
 
@@ -110,7 +110,7 @@
     width: 100%;
     min-width: 0;
     min-height: 49px;
-    font-size: 1rem;
+    font-size: var(--font-size-16);
 
     @include layout(hybrid) {
       min-height: 44px;
@@ -126,7 +126,7 @@
   grid-area: count;
   margin: 0;
   color: var(--color-text-muted);
-  font-size: 0.9375rem;
+  font-size: var(--font-size-15);
   text-align: right;
 
   strong {
@@ -137,7 +137,7 @@
   }
 
   @include layout(hybrid) {
-    font-size: 0.875rem;
+    font-size: var(--font-size-14);
   }
 }
 
@@ -164,19 +164,15 @@
   justify-content: space-between;
   gap: var(--space-8);
   padding: var(--space-12) var(--space-14);
-  font-size: 0.875rem;
+  font-size: var(--font-size-14);
   font-weight: 700;
 
   h3 {
     margin: 0;
     color: var(--color-text);
-    font-size: 1.5rem;
+    font-size: var(--font-size-24);
     font-weight: inherit;
     line-height: 1.15;
-
-    @include layout(hybrid) {
-      font-size: 1.5rem;
-    }
   }
 }
 
@@ -218,7 +214,7 @@
   }
 
   .entry-title {
-    font-size: 1rem;
+    font-size: var(--font-size-16);
     font-weight: 700;
     line-height: 1.2;
 
@@ -259,7 +255,7 @@
   }
 
   .entry-desc {
-    font-size: 0.875rem;
+    font-size: var(--font-size-14);
     font-weight: var(--font-weight-normal);
     line-height: 1.3;
     // Use the icon tint at full opacity if relative colors aren't supported
@@ -291,7 +287,7 @@
   }
 
   .entry-title {
-    font-size: 1.125rem;
+    font-size: var(--font-size-18);
   }
 
   @include layout(hybrid) {
@@ -301,7 +297,7 @@
     border-radius: 9px;
 
     .entry-title {
-      font-size: 1rem;
+      font-size: var(--font-size-16);
     }
   }
 }
@@ -319,7 +315,7 @@
     border: 1px solid var(--color-panel-blue-border);
     border-radius: 4px;
     color: var(--color-link);
-    font-size: 0.75rem;
+    font-size: var(--font-size-12);
     font-weight: var(--font-weight-normal);
   }
 }
