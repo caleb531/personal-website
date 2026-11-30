@@ -1,5 +1,7 @@
 <script lang="ts">
   import navigation from '#data/navigation.json';
+  import navCloseIconUrl from '#images/nav-close.svg';
+  import navOpenIconUrl from '#images/nav-open.svg';
   import { noopTransition } from '#routes/transitions.ts';
   import { afterNavigate } from '$app/navigation';
   import { resolve } from '$app/paths';
@@ -80,15 +82,8 @@
     tabindex={0}
     onclick={() => (isNavOpen = !isNavOpen)}
   >
-    {#if isNavOpen}
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="m5 5 14 14M19 5 5 19" />
-      </svg>
-    {:else}
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M3 6h18M3 12h18M3 18h18" />
-      </svg>
-    {/if}
+    <img class="nav-toggle-icon-open" src={navOpenIconUrl} alt="" aria-hidden="true" />
+    <img class="nav-toggle-icon-close" src={navCloseIconUrl} alt="" aria-hidden="true" />
   </button>
   <!-- Share one list across layouts; remove it after the mobile menu closes -->
   {#if !isMobileLayout || isNavOpen}

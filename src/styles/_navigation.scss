@@ -93,22 +93,34 @@
     border: 1px solid var(--color-menu-border);
     border-radius: 8px;
     background: var(--color-menu-surface);
-    color: var(--color-text);
     cursor: pointer;
 
     &[aria-expanded='true'] {
       border-color: var(--color-panel-blue-border);
       background: var(--color-panel-blue-surface);
-      color: var(--color-panel-blue-icon);
+
+      .nav-toggle-icon-open {
+        opacity: 0;
+      }
+
+      .nav-toggle-icon-close {
+        opacity: 1;
+      }
     }
 
-    svg {
+    img {
+      // Stack the icons in one grid cell so they can crossfade in place
+      grid-area: 1 / 1;
       width: 20px;
       height: 20px;
-      fill: none;
-      stroke: currentColor;
-      stroke-linecap: round;
-      stroke-width: 2;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: opacity var(--focus-transition-duration) var(--focus-transition-timing-function);
+      }
+    }
+
+    .nav-toggle-icon-close {
+      opacity: 0;
     }
 
     @media (scripting: none) {
