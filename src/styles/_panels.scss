@@ -8,9 +8,20 @@
 }
 
 .panel {
+  // The solid surface base color supplies both the fallback background and
+  // header tint
+  --panel-color-surface-base: var(--color-card-background);
+  --panel-color-surface: var(--panel-color-surface-base);
+
   @include panel;
 
   @include colors.supports-relative-oklch {
+    // Darken the far edge slightly so text contrast holds across the panel
+    --panel-color-surface: linear-gradient(
+      to right,
+      var(--panel-color-surface-base),
+      oklch(from var(--panel-color-surface-base) calc(l - 0.035) c h)
+    );
     --color-link: oklch(from var(--panel-color-border) calc(l + 0.25) calc(c + 0.05) h);
 
     a:hover {
@@ -19,10 +30,10 @@
   }
 }
 
-// Keep panel variants easy to override for custom surfaces like the hero
+// Keep variant defaults easy for individual panels to override
 @each $color in 'slate', 'gray', 'blue', 'green', 'purple', 'red', 'orange', 'yellow', 'teal' {
   .panel:where([data-panel-color='#{$color}']) {
-    --panel-color-surface: var(--color-panel-#{$color}-surface);
+    --panel-color-surface-base: var(--color-panel-#{$color}-surface);
     --panel-color-border: var(--color-panel-#{$color}-border);
     --panel-color-icon-surface: var(--color-panel-#{$color}-icon);
   }
@@ -34,12 +45,14 @@
 
   border-bottom: 1px solid var(--panel-color-border, var(--color-card-border));
   border-radius: var(--panel-header-radius) var(--panel-header-radius) 0 0;
-  background-color: var(--panel-color-surface, var(--color-card-background));
+  background-color: var(--panel-color-surface-base);
 
-  // Lift the body color's lightness while keeping its chroma and hue
+  // Keep both ends lighter than the body while retaining its chroma and hue
   @include colors.supports-relative-oklch {
-    background-color: oklch(
-      from var(--panel-color-surface, var(--color-card-background)) calc(l + 0.04) c h
+    background-image: linear-gradient(
+      to right,
+      oklch(from var(--panel-color-surface-base) calc(l + 0.04) c h),
+      oklch(from var(--panel-color-surface-base) calc(l + 0.01) c h)
     );
   }
 }
@@ -47,7 +60,7 @@
   color: var(--color-text-muted);
 
   @include colors.supports-relative-oklch {
-    // Keep the category count at or above 4.5:1 on every panel header
+    // Keep header metadata at or above 4.5:1 across the panel palette
     color: oklch(from var(--panel-color-border) calc(l + 0.29) c h);
   }
 }
