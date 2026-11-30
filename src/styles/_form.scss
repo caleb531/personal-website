@@ -1,5 +1,5 @@
 label {
-  margin-right: 10px;
+  margin-right: var(--space-10);
   font-family: inherit;
   font-size: var(--font-size-m);
   text-align: center;
@@ -14,7 +14,7 @@ input[type='tel'],
 input[type='url'] {
   -webkit-appearance: none;
   appearance: none;
-  padding: 8px 10px;
+  padding: var(--space-8) var(--space-10);
   color: var(--color-text);
   background-color: var(--color-input-background);
   background-clip: padding-box;
@@ -28,6 +28,13 @@ input[type='url'] {
   }
 }
 .search-input-container {
+  // The inset between the clear button and the edge of the field
+  --search-clear-inset: var(--space-4);
+  // The width and height of the clear button icon
+  --search-clear-icon-size: 20px;
+  // The space on either side of the clear button icon
+  --search-clear-padding-inline: var(--space-6);
+
   display: flex;
   position: relative;
   width: fit-content;
@@ -45,6 +52,16 @@ input[type='url'] {
     background-repeat: no-repeat;
     pointer-events: none;
   }
+  input[type='search'] {
+    // Reserve room for the magnifier on the left and the clear button on the
+    // right; the button's padding grows with the root font size
+    padding-left: 34px;
+    padding-right: calc(
+      var(--search-clear-inset) + var(--search-clear-icon-size) + 2 *
+        var(--search-clear-padding-inline)
+    );
+  }
+
   // Hide search input when JavaScript is disabled (source:
   // <https://ryanmulligan.dev/blog/detect-js-support-in-css/>)
   @media (scripting: none) {
@@ -52,9 +69,6 @@ input[type='url'] {
   }
 }
 input[type='search'] {
-  --search-input-padding-h: 34px;
-  padding-left: var(--search-input-padding-h);
-  padding-right: var(--search-input-padding-h);
   box-shadow: 0 5px 14px var(--color-shadow-light);
   // Hide Cancel (X) button on search fields
   &::-webkit-search-cancel-button {
@@ -62,14 +76,13 @@ input[type='search'] {
   }
 }
 .search-input-clear-button {
-  --button-space: 4px;
   position: absolute;
-  top: var(--button-space);
-  right: var(--button-space);
-  height: calc(100% - (2 * var(--button-space)));
+  top: var(--search-clear-inset);
+  right: var(--search-clear-inset);
+  height: calc(100% - (2 * var(--search-clear-inset)));
   border-width: 0;
   border-radius: 6px;
-  padding: 0 6px;
+  padding: 0 var(--search-clear-padding-inline);
   background: none;
   &.hidden {
     display: none;
@@ -81,9 +94,8 @@ input[type='search'] {
     background-color: var(--color-card-border);
   }
   img {
-    --icon-size: 20px;
-    width: var(--icon-size);
-    height: var(--icon-size);
+    width: var(--search-clear-icon-size);
+    height: var(--search-clear-icon-size);
     pointer-events: none;
   }
 }

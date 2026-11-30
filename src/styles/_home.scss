@@ -15,9 +15,9 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--home-intro-portrait-size);
   grid-template-rows: auto auto;
-  gap: 20px clamp(20px, 5vw, 70px);
+  gap: var(--space-20) var(--space-40);
   align-items: flex-start;
-  padding: 23px clamp(24px, 3vw, 42px);
+  padding: var(--space-24) var(--space-32);
   // Let enlarged text wrap even when a single word is wider than its column
   overflow-wrap: anywhere;
 
@@ -48,8 +48,8 @@
     --panel-radius: 13px;
     --home-intro-portrait-size: 128px;
 
-    gap: 18px 16px;
-    padding: 18px clamp(14px, 4.6vw, 25px);
+    gap: var(--space-20) var(--space-16);
+    padding: var(--space-20) var(--space-24);
 
     h2 {
       font-size: 3rem;
@@ -64,6 +64,9 @@
 
   @include layout(compact) {
     --home-intro-portrait-size: 88px;
+
+    gap: var(--space-16);
+    padding: var(--space-16);
 
     // Give the heading the full row when it is too narrow to share the portrait
     h2 {
@@ -90,12 +93,12 @@
 }
 
 .home-project-archive {
-  margin-top: 30px;
-  padding-top: 24px;
+  margin-top: var(--space-30);
+  padding-top: var(--space-24);
   border-top: 1px solid var(--color-card-border);
 
   @include layout(hybrid) {
-    margin-top: 20px;
-    padding-top: 16px;
+    margin-top: var(--space-20);
+    padding-top: var(--space-16);
   }
 }

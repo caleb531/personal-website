@@ -14,7 +14,8 @@ html {
 body {
   max-width: 970px;
   margin: 0 auto;
-  padding: 0 16px;
+  // Set the shared inline gutter for the header, page content, and footer
+  padding: 0 var(--space-16);
   background-color: var(--color-body-background);
   font-family: var(--font-family-sans-serif);
   font-weight: var(--font-weight-light);

@@ -5,8 +5,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   min-height: 79px;
-  margin-inline: var(--site-gutter);
-  margin-bottom: 30px;
+  margin-bottom: var(--space-30);
   border-bottom: 1px solid var(--color-card-border);
 
   @include layout(hybrid) {
@@ -16,7 +15,7 @@
     // Let the mobile menu take a second grid row and push the page down
     grid-template-rows: 65px auto;
     min-height: 0;
-    margin-bottom: 15px;
+    margin-bottom: var(--space-15);
     border-bottom: 0;
 
     &::after {
@@ -34,7 +33,7 @@
   justify-self: start;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-12);
   color: var(--color-text);
   text-decoration: none;
   z-index: 1;

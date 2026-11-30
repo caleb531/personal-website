@@ -4,7 +4,7 @@
 @use 'sass:math';
 
 .website-list {
-  margin-top: 24px;
+  margin-top: var(--space-24);
 }
 
 .website {
@@ -19,14 +19,13 @@
 .website .entry-title {
   font-size: var(--font-size-h4);
   @include layout(hybrid) {
-    margin: 2px 0;
+    margin: var(--space-2) 0;
   }
 }
 .website .entry-main {
-  padding-left: 20px;
+  padding-left: var(--space-20);
   @include layout(hybrid) {
-    padding: 0;
-    padding-top: 20px;
+    padding: var(--space-20) 0 0;
   }
 }
 .website .entry-image {
@@ -47,8 +46,7 @@
   font-weight: var(--font-weight-normal);
 }
 .website .entry-content p {
-  margin-top: 10px;
-  margin-bottom: 10px;
+  margin-block: var(--space-10);
   line-height: normal;
   font-size: var(--font-size-l);
 }

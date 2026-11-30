@@ -63,7 +63,7 @@ a.skip-to-main-content {
   border: 1px solid var(--color-focus-inner);
   background-clip: padding-box;
   border-radius: 10px;
-  padding: 12px 18px;
+  padding: var(--space-12) var(--space-20);
   background-color: var(--color-card-background);
   font-size: 20px;
   font-weight: var(--font-weight-normal);
@@ -73,8 +73,8 @@ a.skip-to-main-content {
   backdrop-filter: blur(3px);
   &:focus-visible {
     opacity: 1;
-    top: 10px;
-    left: 10px;
+    top: var(--space-10);
+    left: var(--space-10);
     transition:
       opacity var(--focus-transition-duration) var(--focus-transition-timing-function),
       box-shadow var(--focus-transition-duration) var(--focus-transition-timing-function);

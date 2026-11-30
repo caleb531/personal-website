@@ -5,7 +5,7 @@
 }
 
 .contact-link-list:not(.entry-list-compact) {
-  margin-top: 24px;
+  margin-top: var(--space-24);
 }
 
 .contact-link .entry-image {

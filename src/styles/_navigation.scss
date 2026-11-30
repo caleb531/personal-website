@@ -36,13 +36,13 @@
 
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
   margin: 0;
   padding: 0;
 
   a {
     display: block;
-    padding: 8px 9px;
+    padding: var(--space-8);
     color: var(--color-text-muted);
     font-size: 1rem;
     font-weight: var(--font-weight-normal);
@@ -64,8 +64,8 @@
 
   @include layout(hybrid) {
     display: block;
-    margin-top: 10px;
-    padding: 2px 12px;
+    margin-top: var(--space-10);
+    padding: var(--space-2) var(--space-12);
     @include panels.panel;
 
     li + li {
@@ -73,7 +73,7 @@
     }
 
     a {
-      padding: 12px 8px;
+      padding: var(--space-12) var(--space-8);
       color: var(--color-text);
     }
   }
