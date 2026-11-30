@@ -87,8 +87,8 @@
     grid-row: 1;
     justify-self: end;
     place-items: center;
-    width: 44px;
-    height: 44px;
+    width: var(--site-header-mobile-item-size);
+    height: var(--site-header-mobile-item-size);
     padding: 0;
     border: 1px solid var(--color-menu-border);
     border-radius: 8px;

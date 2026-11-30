@@ -9,6 +9,9 @@
   border-bottom: 1px solid var(--color-card-border);
 
   @include layout(hybrid) {
+    // The shared width and height of the portrait and menu button on mobile
+    --site-header-mobile-item-size: 44px;
+
     // Let the mobile menu take a second grid row and push the page down
     grid-template-rows: 65px auto;
     min-height: 0;
@@ -27,9 +30,23 @@
 .site-title-link {
   grid-area: 1 / 1;
   justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   color: var(--color-text);
   text-decoration: none;
   z-index: 1;
+}
+
+.site-header-image {
+  flex: none;
+  border-radius: 7px;
+  box-shadow: 0 0 10px var(--color-shadow-light);
+
+  @include layout(hybrid) {
+    width: var(--site-header-mobile-item-size);
+    height: var(--site-header-mobile-item-size);
+  }
 }
 
 .site-title {
