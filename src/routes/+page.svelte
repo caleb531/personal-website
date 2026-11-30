@@ -24,8 +24,8 @@
     Web apps, tools, and experiments<span>.</span>
   </h2>
   <p>
-    Hi, I'm Caleb, a web developer who lives for Christ by building enjoyable apps &amp; useful
-    tools. Take a look around!
+    I'm Caleb, a web developer who lives for Christ by building enjoyable apps &amp; useful tools.
+    Take a look around!
   </p>
   <img
     src={portraitFull}
