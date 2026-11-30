@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import {
   test,
   expect,
@@ -117,6 +118,21 @@ test.describe('Navigation', () => {
 test.describe('Mobile navigation', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
+  // Confirm the menu closes after navigation, then reopen it to check the
+  // current-page link; the closed menu has no links in the DOM
+  async function assertMobileNavigationDestination(page: Page, route: string) {
+    await expect(page).toHaveURL(route);
+    await waitForPageReady(page);
+
+    // The button that opens the menu on the destination page
+    const toggle = page.getByRole('button', { name: 'Toggle Navigation' });
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('#site-header-nav-list')).toHaveCount(0);
+    await toggle.press('Enter');
+
+    await assertNavigationDestination(page, route);
+  }
+
   for (const entry of navigation) {
     test(`should open the menu and navigate to ${entry.url}`, async ({ page }) => {
       await openPage(page, '/');
@@ -130,7 +146,7 @@ test.describe('Mobile navigation', () => {
         .getByRole('navigation')
         .getByRole('link', { name: entry.title, exact: true })
         .click();
-      await assertNavigationDestination(page, entry.url);
+      await assertMobileNavigationDestination(page, entry.url);
     });
   }
 
@@ -181,7 +197,7 @@ test.describe('Mobile navigation', () => {
       page.getByRole('navigation').getByRole('link', { name: navigation[0].title, exact: true })
     ).toBeFocused();
     await page.keyboard.press('Enter');
-    await assertNavigationDestination(page, navigation[0].url);
+    await assertMobileNavigationDestination(page, navigation[0].url);
   });
 
   for (const route of routes) {
