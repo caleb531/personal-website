@@ -8,7 +8,6 @@
 // do not linger after clicking a link; source: https://stackoverflow.com/a/45191208/560642
 a,
 button {
-  transition-property: opacity, box-shadow;
   transition-duration: var(--focus-transition-duration);
   transition-timing-function: var(--focus-transition-timing-function);
   border-radius: 5px;
@@ -19,6 +18,9 @@ button {
 }
 a {
   transition-property: color, opacity, box-shadow, text-decoration-color;
+}
+button {
+  transition-property: background-color, opacity, box-shadow;
 }
 input,
 textarea {

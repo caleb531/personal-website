@@ -12,6 +12,24 @@
   }
 }
 
+// Let Svelte clip the list as this container expands and contracts
+.site-header-nav-container {
+  @include layout(hybrid) {
+    display: none;
+    grid-row: 2;
+
+    // Keep the list's top margin inside the container so it is clipped too
+    &.is-mobile {
+      display: flow-root;
+    }
+
+    // Show the prerendered list when JavaScript is unavailable
+    @media (scripting: none) {
+      display: flow-root;
+    }
+  }
+}
+
 .site-header-nav-list {
   --panel-color-surface: var(--color-menu-surface);
   --panel-color-border: var(--color-menu-border);
@@ -45,15 +63,10 @@
   }
 
   @include layout(hybrid) {
-    display: none;
-    grid-row: 2;
+    display: block;
     margin-top: 10px;
     padding: 2px 12px;
     @include panels.panel;
-
-    &.is-open {
-      display: block;
-    }
 
     li + li {
       border-top: 1px solid var(--color-card-border);
@@ -62,11 +75,6 @@
     a {
       padding: 12px 8px;
       color: var(--color-text);
-    }
-
-    // The links remain available when the disclosure can't run
-    @media (scripting: none) {
-      display: block;
     }
   }
 }

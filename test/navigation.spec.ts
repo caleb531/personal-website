@@ -157,6 +157,7 @@ test.describe('Mobile navigation', () => {
     await expect(page.locator('.project-group .entry-title a').first()).toBeFocused();
 
     await toggle.press('Space');
+    await expect(page.locator('.site-header-nav a')).toHaveCount(navigation.length);
     await page.keyboard.press('Tab');
     await expect(page.getByRole('navigation').getByRole('link').first()).toBeFocused();
     await page.keyboard.press('Escape');

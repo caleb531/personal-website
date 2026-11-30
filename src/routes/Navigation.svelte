@@ -1,18 +1,38 @@
 <script lang="ts">
+  import navigation from '#data/navigation.json';
+  import { noopTransition } from '#routes/transitions.ts';
   import { afterNavigate } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
   import type { Path } from '$app/types';
-  import navigation from '#data/navigation.json';
+  import { prefersReducedMotion } from 'svelte/motion';
+  import { slide } from 'svelte/transition';
+
+  // The time in milliseconds to open or close the mobile menu
+  const menuSlideDuration = 250;
 
   // Whether the mobile navigation panel is expanded
   let isNavOpen = $state(false);
 
-  // The disclosure button to focus when Escape closes the panel
+  // The menu toggle to focus when Escape closes the panel
   let toggleButton: HTMLButtonElement;
+
+  // Use zero before measuring so the prerendered page includes the links;
+  // Svelte updates this width when CSS shows or hides the toggle
+  let toggleWidth = $state(0);
+
+  // Whether CSS is showing the toggle at the mobile breakpoint
+  const isMobileLayout = $derived(toggleWidth > 0);
 
   // Collapse the panel when a route changes, including browser Back and Forward
   afterNavigate(closeNavigation);
+
+  // Close the menu on desktop so it starts closed when the viewport narrows
+  $effect(() => {
+    if (!isMobileLayout) {
+      closeNavigation();
+    }
+  });
 
   // Close the mobile navigation panel
   function closeNavigation() {
@@ -34,18 +54,28 @@
       closeNavigation();
     }
   }
+
+  // Slide the container so the list keeps its margin and padding during motion;
+  // CSS uses flow-root for the mobile container to keep the margin inside it
+  function slideMenu(node: Element) {
+    return prefersReducedMotion.current || getComputedStyle(node).display !== 'flow-root'
+      ? noopTransition(node)
+      : slide(node, { duration: menuSlideDuration });
+  }
 </script>
 
 <svelte:window onkeydown={handleKeyDown} />
 
 <nav class="site-header-nav" onfocusout={handleFocusOut}>
-  <!-- The tabindex allows Safari to focus the button when clicked -->
+  <!-- The tabindex lets Safari focus the button when clicked; the mobile list
+  is mounted on demand, so only reference it while the menu is open -->
   <button
     bind:this={toggleButton}
+    bind:offsetWidth={toggleWidth}
     type="button"
     class="site-header-nav-toggle"
     aria-label="Toggle Navigation"
-    aria-controls="site-header-nav-list"
+    aria-controls={isNavOpen ? 'site-header-nav-list' : undefined}
     aria-expanded={isNavOpen}
     tabindex={0}
     onclick={() => (isNavOpen = !isNavOpen)}
@@ -60,18 +90,23 @@
       </svg>
     {/if}
   </button>
-  <ul class="site-header-nav-list" id="site-header-nav-list" class:is-open={isNavOpen}>
-    {#each navigation as link (link.url)}
-      <li>
-        <a
-          href={resolve(link.url as Path)}
-          aria-current={link.url === page.url.pathname ? 'page' : null}
-          tabindex={0}
-          onclick={closeNavigation}
-        >
-          {link.title}
-        </a>
-      </li>
-    {/each}
-  </ul>
+  <!-- Share one list across layouts; remove it after the mobile menu closes -->
+  {#if !isMobileLayout || isNavOpen}
+    <div class="site-header-nav-container" class:is-mobile={isMobileLayout} transition:slideMenu>
+      <ul class="site-header-nav-list" id="site-header-nav-list">
+        {#each navigation as link (link.url)}
+          <li>
+            <a
+              href={resolve(link.url as Path)}
+              aria-current={link.url === page.url.pathname ? 'page' : null}
+              tabindex={0}
+              onclick={closeNavigation}
+            >
+              {link.title}
+            </a>
+          </li>
+        {/each}
+      </ul>
+    </div>
+  {/if}
 </nav>
