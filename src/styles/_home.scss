@@ -16,7 +16,7 @@
   grid-template-columns: minmax(0, 1fr) var(--home-intro-portrait-size);
   grid-template-rows: auto auto;
   gap: 20px clamp(20px, 5vw, 70px);
-  align-items: center;
+  align-items: flex-start;
   padding: 23px clamp(24px, 3vw, 42px);
   // Let enlarged text wrap even when a single word is wider than its column
   overflow-wrap: anywhere;
