@@ -1,3 +1,4 @@
+@use 'colors';
 @use 'responsive' as *;
 
 // Prevent scroll jumps when no results are returned from a project search
@@ -161,7 +162,6 @@
   justify-content: space-between;
   gap: 8px;
   padding: 12px 14px;
-  color: var(--color-text-muted);
   font-size: 0.875rem;
   font-weight: 700;
 
@@ -258,12 +258,14 @@
   }
 
   .entry-desc {
-    color: var(--panel-color-icon-surface);
-    // Use relative color syntax if available, with fallback to a static color
-    color: rgb(from var(--panel-color-icon-surface) r g b / 0.75);
     font-size: 0.875rem;
     font-weight: var(--font-weight-normal);
     line-height: 1.3;
+    // Use the icon tint at full opacity if relative colors aren't supported
+    color: var(--panel-color-icon-surface);
+    @include colors.supports-relative-oklch {
+      color: oklch(from var(--panel-color-icon-surface) l c h / 0.75);
+    }
 
     // Keep links inside the description reachable above the title link
     a {

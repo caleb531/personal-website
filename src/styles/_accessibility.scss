@@ -17,6 +17,9 @@ button {
     box-shadow: 0 0 0 2px var(--color-focus-outer);
   }
 }
+a {
+  transition-property: color, opacity, box-shadow, text-decoration-color;
+}
 input,
 textarea {
   transition-property: border-color;

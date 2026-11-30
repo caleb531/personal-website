@@ -59,7 +59,7 @@
       <h3 id={headingId}>{category.title}</h3>
     {/snippet}
     {#snippet headerMeta()}
-      <span aria-hidden="true">{sortedProjects.length}</span>
+      <span class="project-category-project-count" aria-hidden="true">{sortedProjects.length}</span>
     {/snippet}
     <div class="project-category-listing">
       {#each sortedProjects as project (project.id)}

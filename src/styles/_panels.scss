@@ -1,3 +1,5 @@
+@use 'colors';
+
 // Apply panel colors and shape without assigning a layout
 @mixin panel {
   border: 1px solid var(--panel-color-border, var(--color-card-border));
@@ -7,6 +9,14 @@
 
 .panel {
   @include panel;
+
+  @include colors.supports-relative-oklch {
+    --color-link: oklch(from var(--panel-color-border) calc(l + 0.25) calc(c + 0.05) h);
+
+    a:hover {
+      --color-link: oklch(from var(--panel-color-border) calc(l + 0.35) calc(c + 0.1) h);
+    }
+  }
 }
 
 // Keep panel variants easy to override for custom surfaces like the hero
@@ -15,7 +25,6 @@
     --panel-color-surface: var(--color-panel-#{$color}-surface);
     --panel-color-border: var(--color-panel-#{$color}-border);
     --panel-color-icon-surface: var(--color-panel-#{$color}-icon);
-    --color-link: oklch(from var(--panel-color-border) calc(l * 5 / 3) c h);
   }
 }
 
@@ -25,9 +34,20 @@
 
   border-bottom: 1px solid var(--panel-color-border, var(--color-card-border));
   border-radius: var(--panel-header-radius) var(--panel-header-radius) 0 0;
+  background-color: var(--panel-color-surface, var(--color-card-background));
 
   // Lift the body color's lightness while keeping its chroma and hue
-  background-color: oklch(
-    from var(--panel-color-surface, var(--color-card-background)) calc(l + 0.04) c h
-  );
+  @include colors.supports-relative-oklch {
+    background-color: oklch(
+      from var(--panel-color-surface, var(--color-card-background)) calc(l + 0.04) c h
+    );
+  }
+}
+.panel-header-meta {
+  color: var(--color-text-muted);
+
+  @include colors.supports-relative-oklch {
+    // Keep the category count at or above 4.5:1 on every panel header
+    color: oklch(from var(--panel-color-border) calc(l + 0.29) c h);
+  }
 }

@@ -41,7 +41,9 @@
   {#if title || headerMeta}
     <header class="panel-header">
       {@render title?.()}
-      {@render headerMeta?.()}
+      <div class="panel-header-meta">
+        {@render headerMeta?.()}
+      </div>
     </header>
   {/if}
   {@render children?.()}
