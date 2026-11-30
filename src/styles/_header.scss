@@ -6,6 +6,7 @@
   align-items: center;
   min-height: 79px;
   margin-inline: var(--site-gutter);
+  margin-bottom: 30px;
   border-bottom: 1px solid var(--color-card-border);
 
   @include layout(hybrid) {
@@ -15,6 +16,7 @@
     // Let the mobile menu take a second grid row and push the page down
     grid-template-rows: 65px auto;
     min-height: 0;
+    margin-bottom: 15px;
     border-bottom: 0;
 
     &::after {
