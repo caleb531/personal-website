@@ -258,7 +258,9 @@
   }
 
   .entry-desc {
-    color: var(--color-text-muted);
+    color: var(--panel-icon-surface);
+    // Use relative color syntax if available, with fallback to a static color
+    color: rgb(from var(--panel-icon-surface) r g b / 0.75);
     font-size: 0.875rem;
     font-weight: var(--font-weight-normal);
     line-height: 1.3;
