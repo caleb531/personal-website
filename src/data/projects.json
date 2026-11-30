@@ -34,7 +34,7 @@
       {
         "id": "tools",
         "title": "Tools / Productivity",
-        "color": "red",
+        "color": "purple",
         "topProjects": ["faith-dashboard", "workday-time-calculator", "bg-generator"],
         "bottomProjects": ["html-selector", "js-console"]
       }
