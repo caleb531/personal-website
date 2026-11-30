@@ -15,6 +15,7 @@
     --panel-surface: var(--color-panel-#{$color}-surface);
     --panel-border: var(--color-panel-#{$color}-border);
     --panel-icon-surface: var(--color-panel-#{$color}-icon);
+    --color-link: oklch(from var(--panel-border) calc(l * 5 / 3) c h);
   }
 }
 
