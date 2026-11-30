@@ -78,9 +78,11 @@
   font-weight: 750;
   line-height: 1.1;
   letter-spacing: -0.03em;
+  // Allow the heading to reflow beside the result count at larger text sizes
+  overflow-wrap: anywhere;
 
   @include layout(hybrid) {
-    font-size: clamp(1.5rem, 7.4vw, 2rem);
+    font-size: 1.75rem;
   }
 }
 
