@@ -16,6 +16,9 @@
   --color-slate-white: #eef2f8;
   --color-slate-light: #dce4ef;
   --color-slate-muted: #b8c3d4;
+  --color-gray-900: #35373a;
+  --color-gray-600: #57595e;
+  --color-gray-100: #e4e7ec;
   --color-blue-900: #20324b;
   --color-blue-600: #3d567b;
   --color-blue-200: #a7c8fb;
@@ -52,6 +55,9 @@
     --color-slate-500: oklch(0.4632 0.0496 257.132);
     --color-slate-400: oklch(0.5586 0.0448 258.8993);
     --color-slate-300: oklch(0.6131 0.047 259.254);
+    --color-gray-900: oklch(0.335 0.006 265);
+    --color-gray-600: oklch(0.465 0.008 265);
+    --color-gray-100: oklch(0.927 0.008 265);
     --color-blue-900: oklch(0.3141 0.0526 256.7811);
     --color-blue-600: oklch(0.4501 0.0704 257.6675);
     --color-blue-200: oklch(0.8269 0.0829 258.756);
@@ -105,6 +111,9 @@
   --color-panel-slate-surface: var(--color-card-background);
   --color-panel-slate-border: var(--color-card-border);
   --color-panel-slate-icon: var(--color-entry-background);
+  --color-panel-gray-surface: var(--color-gray-900);
+  --color-panel-gray-border: var(--color-gray-600);
+  --color-panel-gray-icon: var(--color-gray-100);
   --color-panel-blue-surface: var(--color-blue-900);
   --color-panel-blue-border: var(--color-blue-600);
   --color-panel-blue-icon: var(--color-blue-100);

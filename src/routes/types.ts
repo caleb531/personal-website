@@ -26,7 +26,7 @@ export type ProjectMap = EntryMap<ProjectEntry>;
 export type ProjectGroups = Partial<Record<string, ProjectEntry[]>>;
 // The colors available to panels; default is an alias for slate
 export type PanelColor =
-  'default' | 'slate' | 'blue' | 'green' | 'purple' | 'red' | 'orange' | 'yellow' | 'teal';
+  'default' | 'slate' | 'gray' | 'blue' | 'green' | 'purple' | 'red' | 'orange' | 'yellow' | 'teal';
 
 export interface ProjectCategoryData {
   id: string;

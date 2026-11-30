@@ -10,7 +10,7 @@
 }
 
 // Keep panel variants easy to override for custom surfaces like the hero
-@each $color in 'slate', 'blue', 'green', 'purple', 'red', 'orange', 'yellow', 'teal' {
+@each $color in 'slate', 'gray', 'blue', 'green', 'purple', 'red', 'orange', 'yellow', 'teal' {
   .panel:where([data-panel-color='#{$color}']) {
     --panel-surface: var(--color-panel-#{$color}-surface);
     --panel-border: var(--color-panel-#{$color}-border);
