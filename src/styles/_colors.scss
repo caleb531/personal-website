@@ -1,8 +1,8 @@
 // Dark gallery palette and the roles each color serves
 
-// Apply styles when the browser supports relative OKLCH colors
-@mixin supports-relative-oklch {
-  @supports (color: oklch(from black l c h)) {
+// Apply styles when the browser supports relative OKLab colors
+@mixin supports-relative-oklab {
+  @supports (color: oklab(from black l a b)) {
     @content;
   }
 }

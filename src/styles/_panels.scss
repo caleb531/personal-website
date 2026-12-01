@@ -10,15 +10,19 @@
   border-radius: var(--panel-radius, 12px);
   background: var(--panel-color-surface, var(--color-card-background));
 
-  @include colors.supports-relative-oklch {
-    // Darken the far edge slightly so text contrast holds across the panel
+  @include colors.supports-relative-oklab {
+    // Darken the far edge without deriving a hue; affected Chromium versions
+    // can drop the hue when converting a low-chroma hex color to OKLCH
+    // See <https://crbug.com/581485540>
     --panel-color-surface: linear-gradient(
       to right,
       var(--panel-color-surface-base),
-      oklch(from var(--panel-color-surface-base) calc(l - 0.035) c h)
+      oklab(from var(--panel-color-surface-base) calc(l - 0.035) a b)
     );
-    --color-link: oklch(from var(--panel-color-border) calc(l + 0.25) calc(c + 0.05) h);
-    --color-link-hover: oklch(from var(--panel-color-border) calc(l + 0.35) calc(c + 0.1) h);
+
+    // Lighten the panel border color for links while preserving its tint
+    --color-link: oklab(from var(--panel-color-border) calc(l + 0.25) a b);
+    --color-link-hover: oklab(from var(--panel-color-border) calc(l + 0.35) a b);
   }
 }
 
@@ -40,19 +44,19 @@
   background-color: var(--panel-color-surface-base);
 
   // Keep both ends lighter than the body while retaining its chroma and hue
-  @include colors.supports-relative-oklch {
+  @include colors.supports-relative-oklab {
     background-image: linear-gradient(
       to right,
-      oklch(from var(--panel-color-surface-base) calc(l + 0.04) c h),
-      oklch(from var(--panel-color-surface-base) calc(l + 0.01) c h)
+      oklab(from var(--panel-color-surface-base) calc(l + 0.04) a b),
+      oklab(from var(--panel-color-surface-base) calc(l + 0.01) a b)
     );
   }
 }
 .panel-header-meta {
   color: var(--color-text-muted);
 
-  @include colors.supports-relative-oklch {
+  @include colors.supports-relative-oklab {
     // Keep header metadata at or above 4.5:1 across the panel palette
-    color: oklch(from var(--panel-color-border) calc(l + 0.29) c h);
+    color: oklab(from var(--panel-color-border) calc(l + 0.29) a b);
   }
 }
