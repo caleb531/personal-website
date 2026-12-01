@@ -243,13 +243,19 @@
       &:focus-visible {
         box-shadow: none;
 
+        // Draw the ring on the card's hit area so its shadow can transition
         &::after {
-          outline: 2px solid var(--color-focus);
+          box-shadow: 0 0 0 2px var(--color-focus);
         }
       }
 
       @media (prefers-reduced-motion: reduce) {
         transition-property: box-shadow;
+
+        // Keep the card's focus ring immediate when motion is reduced
+        &::after {
+          transition-duration: 0s;
+        }
       }
     }
   }

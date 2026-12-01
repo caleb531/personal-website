@@ -3,20 +3,21 @@
   --focus-transition-timing-function: ease-in-out;
 }
 
-// The :focus-visible class only shows when the user is explicitly tabbing via
-// the keyboard (or some other accessibility queue); unlike :focus, its styles
-// do not linger after clicking a link; source: https://stackoverflow.com/a/45191208/560642
 a,
 a::after,
 button {
   transition-duration: var(--focus-transition-duration);
   transition-timing-function: var(--focus-transition-timing-function);
   border-radius: 5px;
-  &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 2px var(--color-focus);
-  }
 }
+
+// Put the shared focus ring on the controls that can receive focus
+a:focus-visible,
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-focus);
+}
+
 a,
 a::after {
   transition-property: color, opacity, box-shadow, text-decoration-color;
