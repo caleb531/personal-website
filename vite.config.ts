@@ -1,11 +1,11 @@
 import adapterStatic from '@sveltejs/adapter-static';
+import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { mdsvex } from 'mdsvex';
-import mdsvexConfig from './mdsvex.config.js';
-import { sveltekit } from '@sveltejs/kit/vite';
 import type { UserConfig } from 'vite';
 import { imagetools } from 'vite-imagetools';
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
+import mdsvexConfig from './mdsvex.config.js';
 import reloadBackend from './plugins/vite-plugin-reload-backend.ts';
 
 // The build plugins and SvelteKit settings for the website
@@ -72,8 +72,7 @@ const config: UserConfig = {
         'src/routes/**/+page.server.ts',
         'src/lib/*.ts',
         'src/projects/*.json',
-        'src/contact-links/*.json',
-        'src/websites/*.json'
+        'src/contact-links/*.json'
       ]
     })
   ],

@@ -38,12 +38,5 @@ export interface ProjectCategoryData {
 }
 export type ProjectCategoryMap = Record<string, ProjectCategoryData>;
 
-export interface WebsiteEntry extends Entry {
-  technologies: string;
-  start_year: number;
-  end_year: number;
-}
-export type WebsiteMap = EntryMap<WebsiteEntry>;
-
 export type ContactLinkEntry = Entry;
 export type ContactLinkMap = EntryMap<ContactLinkEntry>;
