@@ -24,7 +24,7 @@
 
 <Panel as="section" class="home-intro" aria-labelledby="home-intro-title">
   <h2 id="home-intro-title">
-    Web apps, tools, and experiments<span>.</span>
+    Web apps, tools, and experiments<strong>.</strong>
   </h2>
   <p>
     I'm Caleb, a web developer who lives for Christ by building enjoyable apps &amp; useful tools.

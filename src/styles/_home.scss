@@ -11,6 +11,8 @@
   --panel-radius: 18px;
   // The portrait column stays the same width within each layout
   --home-intro-portrait-size: 220px;
+  // Make the period and other strong text more prominent
+  --color-strong: var(--color-lime-300);
 
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--home-intro-portrait-size);
@@ -30,8 +32,10 @@
     line-height: 0.99;
     letter-spacing: -0.045em;
 
-    span {
-      color: var(--color-link);
+    // Keep the headline's weight and tracking on emphasized text
+    strong {
+      font-weight: inherit;
+      letter-spacing: inherit;
     }
   }
 
