@@ -323,7 +323,7 @@ test('should keep featured cards in order while searching and clearing the archi
   // The three cards appear in the order specified for the homepage
   const featured = page.getByRole('region', { name: 'Featured Projects', exact: true });
   // Check the same order at every stage without counting featured cards in the archive
-  const titles = ['Connect Four', 'Faith Dashboard', 'iMessage Conversation Analyzer'];
+  const titles = ['Chromium Session Transfer', 'Faith Dashboard', 'iMessage Conversation Analyzer'];
   await expect(featured.getByRole('heading', { level: 3 })).toHaveText(titles);
 
   expect(await searchProjects(page, 'zzunmatchedqueryzz')).toEqual([]);
