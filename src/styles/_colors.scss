@@ -107,8 +107,8 @@
   --color-input-background: var(--color-slate-900);
   --color-input-border: var(--color-slate-400);
   --color-input-placeholder: var(--color-text-muted);
-  --color-focus-inner: var(--color-blue-300);
-  --color-focus-outer: var(--color-blue-300);
+  // The shared color for focus rings and borders
+  --color-focus: var(--color-blue-300);
   --color-shadow-light: var(--color-black-alpha-28);
 
   // Shared gallery panels and their variants

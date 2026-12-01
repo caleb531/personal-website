@@ -13,7 +13,7 @@ button {
   border-radius: 5px;
   &:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px var(--color-focus-outer);
+    box-shadow: 0 0 0 2px var(--color-focus);
   }
 }
 a {
@@ -29,14 +29,12 @@ textarea {
   transition-timing-function: var(--focus-transition-timing-function);
   &:focus-visible {
     outline: none;
-    border-color: var(--color-focus-inner);
+    border-color: var(--color-focus);
   }
 }
 .entry-image {
   &:focus-visible {
-    box-shadow:
-      0 0 0 2px var(--color-focus-inner),
-      0 0 0 4px var(--color-focus-outer);
+    box-shadow: 0 0 0 4px var(--color-focus);
   }
 }
 
@@ -60,7 +58,7 @@ a.skip-to-main-content {
       var(--focus-transition-duration),
     left var(--focus-transition-duration) var(--focus-transition-timing-function)
       var(--focus-transition-duration);
-  border: 1px solid var(--color-focus-inner);
+  border: 1px solid var(--color-focus);
   background-clip: padding-box;
   border-radius: 10px;
   padding: var(--space-12) var(--space-20);
