@@ -44,6 +44,9 @@ h6 {
 a {
   color: var(--color-link);
   text-decoration: underline;
+  &:hover {
+    color: var(--color-link-hover);
+  }
   a:focus {
     outline: none;
   }

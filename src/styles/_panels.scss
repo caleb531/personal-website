@@ -23,10 +23,7 @@
       oklch(from var(--panel-color-surface-base) calc(l - 0.035) c h)
     );
     --color-link: oklch(from var(--panel-color-border) calc(l + 0.25) calc(c + 0.05) h);
-
-    a:hover {
-      --color-link: oklch(from var(--panel-color-border) calc(l + 0.35) calc(c + 0.1) h);
-    }
+    --color-link-hover: oklch(from var(--panel-color-border) calc(l + 0.35) calc(c + 0.1) h);
   }
 }
 
