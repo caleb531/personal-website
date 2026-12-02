@@ -31,6 +31,7 @@
   --color-blue-300: #71adfd;
   --color-blue-200: #a7c8fb;
   --color-blue-100: #dbe7fc;
+  --color-cobalt-400: #4594ff;
   --color-green-900: #2b3b33;
   --color-green-600: #485e53;
   --color-green-100: #dee9e3;
@@ -73,6 +74,7 @@
     --color-blue-300: oklch(0.74 0.163 256);
     --color-blue-200: oklch(0.8269 0.0829 258.756);
     --color-blue-100: oklch(0.9251 0.0325 261.91);
+    --color-cobalt-400: oklch(0.67 0.189 257);
     --color-green-900: oklch(0.3362 0.0262 162.6998);
     --color-green-600: oklch(0.4607 0.0327 163.7413);
     --color-green-100: oklch(0.925 0.0148 161.7523);
@@ -108,7 +110,7 @@
   --color-input-border: var(--color-slate-400);
   --color-input-placeholder: var(--color-text-muted);
   // The shared color for focus rings and borders
-  --color-focus: var(--color-blue-300);
+  --color-focus: var(--color-cobalt-400);
   --color-shadow-light: var(--color-black-alpha-28);
 
   // Shared gallery panels and their variants
