@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import type { Page } from '@playwright/test';
 import {
   test,
@@ -7,15 +8,18 @@ import {
   assertNavigationDestination,
   getPageSnapshot
 } from './helpers/page';
-import { navigation, routes } from './helpers/data';
+import { contacts, navigation, routes } from './helpers/data';
 import { assertCompleteProjectArchive, searchProjects } from './helpers/archive';
 import { projects } from './helpers/data';
+
+// The site routes we can visit without leaving the application
+const internalNavigation = navigation.filter((entry) => entry.url.startsWith('/'));
 
 // Read destination baselines in a separate page within this test's fresh
 // context
 async function getNavigationBaselines(
   context: import('@playwright/test').BrowserContext,
-  destinations = ['/', ...navigation.map((entry) => entry.url)]
+  destinations = ['/', ...internalNavigation.map((entry) => entry.url)]
 ) {
   // A comparison page is never shared between tests
   const comparison = await context.newPage();
@@ -40,7 +44,7 @@ test.describe('Navigation', () => {
     await page.evaluate(() => {
       document.documentElement.setAttribute('data-test-document', 'preserved');
     });
-    for (const entry of navigation) {
+    for (const entry of internalNavigation) {
       await page
         .getByRole('navigation')
         .getByRole('link', { name: entry.title, exact: true })
@@ -55,7 +59,7 @@ test.describe('Navigation', () => {
 
   test('should support browser Back and Forward', async ({ page, context }) => {
     // Both destinations come from the configured navigation
-    const [first, second] = navigation;
+    const [first, second] = internalNavigation;
     // Direct-load baselines ensure history restores completed page content
     const expected = await getNavigationBaselines(context, [first.url, second.url]);
     await openPage(page, first.url);
@@ -118,7 +122,7 @@ test.describe('Mobile navigation', () => {
     await assertNavigationDestination(page, route);
   }
 
-  for (const entry of navigation) {
+  for (const entry of internalNavigation) {
     test(`should open the menu and navigate to ${entry.url}`, async ({ page }) => {
       await openPage(page, '/');
       await page.getByRole('button', { name: 'Toggle Navigation' }).click();
@@ -161,6 +165,12 @@ test.describe('Mobile navigation', () => {
 
     await toggle.press('Space');
     await expect(page.locator('.site-header-nav a')).toHaveCount(navigation.length);
+    // The menu uses the profile URL from the LinkedIn contact entry
+    const linkedIn = contacts.find((contact) => contact.id === 'linkedin');
+    assert.ok(linkedIn);
+    await expect(
+      page.getByRole('navigation').getByRole('link', { name: linkedIn.title, exact: true })
+    ).toHaveAttribute('href', linkedIn.direct_url);
     await page.keyboard.press('Tab');
     await expect(page.getByRole('navigation').getByRole('link').first()).toBeFocused();
     await page.keyboard.press('Escape');
@@ -181,10 +191,12 @@ test.describe('Mobile navigation', () => {
     await expect(page.locator('#site-header-nav-list')).toBeVisible();
     await page.keyboard.press('Tab');
     await expect(
-      page.getByRole('navigation').getByRole('link', { name: navigation[0].title, exact: true })
+      page
+        .getByRole('navigation')
+        .getByRole('link', { name: internalNavigation[0].title, exact: true })
     ).toBeFocused();
     await page.keyboard.press('Enter');
-    await assertMobileNavigationDestination(page, navigation[0].url);
+    await assertMobileNavigationDestination(page, internalNavigation[0].url);
   });
 
   for (const route of routes) {

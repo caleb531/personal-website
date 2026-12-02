@@ -9,6 +9,7 @@
   import type { Path } from '$app/types';
   import { prefersReducedMotion } from 'svelte/motion';
   import { slide } from 'svelte/transition';
+  import type { LayoutData } from './$types';
 
   // The time in milliseconds to open or close the mobile menu
   const menuSlideDuration = 250;
@@ -90,16 +91,27 @@
     <div class="site-header-nav-container" class:is-mobile={isMobileLayout} transition:slideMenu>
       <ul class="site-header-nav-list" id="site-header-nav-list">
         {#each navigation as link (link.url)}
-          <li>
-            <a
-              href={resolve(link.url as Path)}
-              aria-current={link.url === page.url.pathname ? 'page' : null}
-              tabindex={0}
-              onclick={closeNavigation}
-            >
-              {link.title}
-            </a>
-          </li>
+          <!-- Get the LinkedIn URL from the same contact data as the contact page -->
+          {@const href =
+            link.url === '<dynamic>'
+              ? (page.data as LayoutData).contactLinks.find(
+                  (contactLink) => contactLink.id === 'linkedin'
+                )?.direct_url
+              : resolve(link.url as Path)}
+          {#if href}
+            <li>
+              <!-- eslint-disable svelte/no-navigation-without-resolve -->
+              <a
+                {href}
+                aria-current={link.url === page.url.pathname ? 'page' : null}
+                tabindex={0}
+                onclick={closeNavigation}
+              >
+                {link.title}
+              </a>
+              <!-- eslint-enable svelte/no-navigation-without-resolve -->
+            </li>
+          {/if}
         {/each}
       </ul>
     </div>
