@@ -6,14 +6,6 @@ const categoryTitles = Object.fromEntries(
   projectMetadata.categoriesByColumn.flat().map((category) => [category.id, category.title])
 );
 
-// Display labels indexed by the tag IDs used in project frontmatter
-const tagLabels = new Map(Object.entries(projectMetadata.tags));
-
-// Return display labels in the order the project's tags were authored
-export function getProjectTagLabels(project: ProjectEntry) {
-  return (project.tags ?? []).flatMap((tag) => tagLabels.get(tag) ?? []);
-}
-
 // Return projects whose searchable fields contain every word in the query
 export function filterProjects(projects: ProjectEntry[], searchQuery: string) {
   // The words to match, with case and surrounding whitespace removed
@@ -29,8 +21,7 @@ export function filterProjects(projects: ProjectEntry[], searchQuery: string) {
     const keywords = [
       project.title,
       categoryTitles[project.category.toLowerCase()],
-      project.description.replace(/<[^>]+>/g, ' '),
-      ...getProjectTagLabels(project)
+      project.description.replace(/<[^>]+>/g, ' ')
     ].map((field) => field.toLowerCase());
     return searchWords.every((word) => keywords.some((field) => field.includes(word)));
   });

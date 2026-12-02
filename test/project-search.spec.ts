@@ -1,20 +1,19 @@
 import assert from 'node:assert/strict';
 import { expect, test } from '@playwright/test';
 import metadata from '../src/data/projects.json' with { type: 'json' };
-import { parseEntryDataFromString } from '../src/lib/utilities.server.ts';
-import { filterProjects, getProjectTagLabels } from '../src/routes/projects/projectSearch.ts';
+import { filterProjects } from '../src/routes/projects/projectSearch.ts';
 import type { ProjectEntry } from '../src/routes/types.ts';
 
 // A configured category keeps fixture searches consistent with the application
 const category = metadata.categoriesByColumn.flat()[0];
 assert.ok(category, 'Search fixtures require a configured project category');
 
-// Configured labels must not accidentally satisfy a synthetic field query
-const configuredLabels = [category.title, ...Object.values(metadata.tags)].join(' ').toLowerCase();
+// The category label must not accidentally satisfy a synthetic field query
+const configuredLabels = category.title.toLowerCase();
 
 // Return a fixture word whose partial form is absent from configured labels
 function getFixtureWord(initial: string) {
-  // Extend the word if a future category or tag label happens to contain it
+  // Extend the word if a future category label happens to contain it
   let word = initial;
   while (configuredLabels.includes(word.slice(0, -1))) {
     word += 'z';
@@ -90,45 +89,4 @@ test.describe('Project search rules', () => {
   test('should exclude HTML markup from description searches', () => {
     expect(filterProjects([first], '<em>')).toEqual([]);
   });
-
-  test('should return no labels for an untagged project or an unknown tag', () => {
-    // Extend the ID if it happens to be added to the authored configuration
-    let unknown = 'unconfigured-fixture-tag';
-    while (unknown in metadata.tags) {
-      unknown += '-unknown';
-    }
-    expect(getProjectTagLabels(first)).toEqual([]);
-    expect(getProjectTagLabels(createProject({ tags: [unknown] }))).toEqual([]);
-  });
-
-  test('should preserve the authored order of configured tag labels', () => {
-    // Reverse the configured order so the test detects sorting by configuration
-    const tags = Object.entries(metadata.tags).reverse();
-    expect(getProjectTagLabels(createProject({ tags: tags.map(([id]) => id) }))).toEqual(
-      tags.map(([, label]) => label)
-    );
-  });
-
-  for (const [id, label] of Object.entries(metadata.tags)) {
-    test(`should parse and search configured tag ${id}`, () => {
-      // Parse YAML as production does, while keeping fixture prose independent
-      const tagged = {
-        id: 'tagged-fixture',
-        ...parseEntryDataFromString(
-          'tagged-fixture.md',
-          [
-            '---',
-            'title: Tagged Fixture',
-            'direct_url: https://example.com/tagged',
-            'description: A synthetic search entry',
-            `category: ${category.id}`,
-            `tags: [${JSON.stringify(id)}]`,
-            '---'
-          ].join('\n')
-        )
-      } as ProjectEntry;
-      expect(getProjectTagLabels(tagged)).toEqual([label]);
-      expect(filterProjects([tagged], label)).toEqual([tagged]);
-    });
-  }
 });

@@ -1,10 +1,10 @@
 // Shared layout spacing; token names give the pixel size at a 16px root
 :root {
-  // The inset inside project tags
+  // The block inset around the navigation menu in the hybrid layout
   --space-2: 0.125rem;
-  // The gap between project tags and the inset around category listings
+  // The inset around category listings and the search clear button
   --space-4: 0.25rem;
-  // The gap above project tags and the inset along their inline edges
+  // The inline inset around the search clear button icon
   --space-6: 0.375rem;
   // The gap and inset used for compact controls and cards
   --space-8: 0.5rem;

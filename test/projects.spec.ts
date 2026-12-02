@@ -103,7 +103,7 @@ test.describe('Shared project rendering', () => {
     await openPage(page, '/projects/');
   });
 
-  test('should render every project’s source text, destination, tags, and decoded icon', async ({
+  test('should render every project’s source text, destination, and decoded icon', async ({
     page
   }) => {
     test.setTimeout(60_000);

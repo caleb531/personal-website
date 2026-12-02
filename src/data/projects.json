@@ -7,9 +7,6 @@
       "projects": ["chromium-session-transfer", "faith-dashboard", "imessage-conversation-analyzer"]
     }
   ],
-  "tags": {
-    "built-with-codex": "Built with Codex"
-  },
   "categoriesByColumn": [
     [
       {

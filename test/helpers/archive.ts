@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { filterProjects, getProjectTagLabels } from '../../src/routes/projects/projectSearch.ts';
+import { filterProjects } from '../../src/routes/projects/projectSearch.ts';
 import type { ProjectEntry } from '../../src/routes/types.ts';
 import { projects } from './data';
 import { expect } from './page';
@@ -59,7 +59,7 @@ export async function assertCompleteProjectArchive(page: Page) {
   await assertProjectResultCount(page);
 }
 
-// Return a query absent from the real searchable data, including tag labels
+// Return a query absent from the real searchable data
 export function getUnmatchedProjectQuery() {
   // Extend the token if an author happens to use it in searchable content
   let query = 'zzunmatchedqueryzz';
@@ -69,7 +69,7 @@ export function getUnmatchedProjectQuery() {
   return query;
 }
 
-// Check all card text, destinations, visibility, tags, and icon identities in
+// Check all card text, destinations, visibility, and icon identities in
 // batches; decode and lazy-loading checks are performed separately
 export async function assertProjectCards(page: Page, scope: Locator, entries: ProjectEntry[]) {
   // Normalize parsed HTML inside detached templates, never the live document
@@ -85,13 +85,12 @@ export async function assertProjectCards(page: Page, scope: Locator, entries: Pr
             title: project.title.replace(/\s+/g, ' ').trim(),
             description: (template.content.textContent ?? '').replace(/\s+/g, ' ').trim(),
             href: project.direct_url,
-            tags: project.labels,
             visible: true,
             iconMatchesEntry: true
           };
         })
         .sort((a, b) => a.id.localeCompare(b.id)),
-    entries.map((project) => ({ ...project, labels: getProjectTagLabels(project) }))
+    entries
   );
   await expect
     .poll(() =>
@@ -111,9 +110,6 @@ export async function assertProjectCards(page: Page, scope: Locator, entries: Pr
               title: title?.textContent?.replace(/\s+/g, ' ').trim(),
               description: (description?.textContent ?? '').replace(/\s+/g, ' ').trim(),
               href: title?.querySelector('a')?.getAttribute('href'),
-              tags: [...card.querySelectorAll('.project-tags li')].map((tag) =>
-                tag.textContent?.trim()
-              ),
               visible:
                 card.checkVisibility() &&
                 title?.checkVisibility() === true &&

@@ -310,21 +310,3 @@
     }
   }
 }
-
-.project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-  margin: var(--space-6) 0 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    padding: var(--space-2) var(--space-6);
-    border: 1px solid var(--color-panel-blue-border);
-    border-radius: 4px;
-    color: var(--color-link);
-    font-size: var(--font-size-12);
-    font-weight: var(--font-weight-normal);
-  }
-}
