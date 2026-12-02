@@ -8,7 +8,7 @@ a::after,
 button {
   transition-duration: var(--focus-transition-duration);
   transition-timing-function: var(--focus-transition-timing-function);
-  border-radius: 5px;
+  border-radius: var(--panel-radius, 5px);
 }
 
 // Put the shared focus ring on the controls that can receive focus
