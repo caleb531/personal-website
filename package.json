@@ -3,7 +3,7 @@
   "version": "3.0.0",
   "private": true,
   "type": "module",
-  "description": "The personal website of Caleb Evans, coder for Christ.",
+  "description": "The personal website of Caleb Evans, developer of quality software for Christ's glory.",
   "author": "Caleb Evans",
   "engines": {
     "node": "24.x"

@@ -4,7 +4,8 @@ export async function load() {
   return {
     id: 'projects',
     title: 'Projects',
-    description: 'Apps and programs crafted by Caleb Evans, coder for Christ',
+    description:
+      "Apps and programs crafted by Caleb Evans, developer of quality software for Christ's glory",
     projects: await getProjects()
   };
 }

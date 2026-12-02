@@ -12,7 +12,8 @@
   // The portrait column stays the same width within each layout
   --home-intro-portrait-size: 220px;
   // Make the period and other strong text more prominent
-  --color-strong: var(--color-lime-300);
+  --color-strong: var(--color-blue-300);
+  --color-link: var(--color-strong);
 
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--home-intro-portrait-size);
@@ -78,6 +79,11 @@
       font-size: var(--font-size-40);
     }
   }
+}
+
+.home-intro-copy {
+  display: grid;
+  row-gap: var(--space-16);
 }
 
 .home-intro-photo {

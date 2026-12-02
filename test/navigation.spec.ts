@@ -170,7 +170,7 @@ test.describe('Mobile navigation', () => {
     const toggle = page.getByRole('button', { name: 'Toggle Navigation' });
     await toggle.focus();
     await page.keyboard.press('Tab');
-    await expect(page.locator('.project-group .entry-title a').first()).toBeFocused();
+    await expect(page.getByRole('main').getByRole('link', { name: 'LinkedIn' })).toBeFocused();
 
     await toggle.press('Space');
     await expect(page.locator('.site-header-nav a')).toHaveCount(navigation.length);

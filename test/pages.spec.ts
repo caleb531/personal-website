@@ -44,8 +44,11 @@ for (const route of routes) {
 test.describe('Homepage', () => {
   test('should render its introduction', async ({ page }) => {
     await openPage(page, '/');
-    await expect(page.locator('.home-intro p')).toBeVisible();
-    await expect(page.locator('.home-intro p')).toHaveText(/\S/);
+    // The bio and the overview of the project collection
+    const introParagraphs = page.locator('.home-intro p');
+    await expect(introParagraphs).toHaveText([/\S/, /\S/]);
+    await expect(introParagraphs.first()).toBeVisible();
+    await expect(introParagraphs.last()).toBeVisible();
     await assertImagesLoaded(page.locator('.home-intro'));
   });
 });

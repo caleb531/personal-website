@@ -13,9 +13,9 @@
     </linearGradient>
 
     <!-- Center the visible title and subtitle together against the portrait -->
-    <g transform="translate(0, 1.5)" font-family="Roboto" text-anchor="start" font-weight="600" fill="url(#text-gradient)">
+    <g transform="translate(0, -3.5)" font-family="Roboto" text-anchor="start" font-weight="600" fill="url(#text-gradient)">
       <text x="220" y="84" font-size="100">Caleb Evans</text>
-      <text x="225" y="158" font-size="56">Coder for Christ</text>
+      <text x="225" y="158" font-size="50">Quality software for Christ's glory</text>
     </g>
 
   <!-- self portrait -->
