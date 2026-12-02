@@ -1,18 +1,5 @@
 @use 'colors';
 
-// The solid background assigned to each supported panel variant
-$panel-backgrounds: (
-  'slate': var(--surface-background),
-  'gray': var(--palette-gray-900),
-  'blue': var(--palette-blue-900),
-  'green': var(--palette-green-900),
-  'purple': var(--palette-violet-900),
-  'red': var(--palette-red-900),
-  'orange': var(--palette-orange-900),
-  'yellow': var(--palette-yellow-900),
-  'teal': var(--palette-teal-900)
-);
-
 .panel {
   // The solid surface base color supplies both the fallback background and
   // header tint
@@ -47,11 +34,36 @@ $panel-backgrounds: (
   }
 }
 
-// Keep variant defaults easy for individual panels to override
-@each $color, $background in $panel-backgrounds {
-  .panel:where([data-panel-color='#{$color}']) {
-    --panel-background-color: #{$background};
-  }
+// Panel color variants; slate uses the shared surface background, while the
+// other colors use their darkest palette shade; :where() adds zero specificity
+// regardless of its contents, allowing these defaults to be easily overridden
+// at a component level
+.panel:where([data-panel-color='slate']) {
+  --panel-background-color: var(--surface-background);
+}
+.panel:where([data-panel-color='gray']) {
+  --panel-background-color: var(--palette-gray-900);
+}
+.panel:where([data-panel-color='blue']) {
+  --panel-background-color: var(--palette-blue-900);
+}
+.panel:where([data-panel-color='green']) {
+  --panel-background-color: var(--palette-green-900);
+}
+.panel:where([data-panel-color='purple']) {
+  --panel-background-color: var(--palette-violet-900);
+}
+.panel:where([data-panel-color='red']) {
+  --panel-background-color: var(--palette-red-900);
+}
+.panel:where([data-panel-color='orange']) {
+  --panel-background-color: var(--palette-orange-900);
+}
+.panel:where([data-panel-color='yellow']) {
+  --panel-background-color: var(--palette-yellow-900);
+}
+.panel:where([data-panel-color='teal']) {
+  --panel-background-color: var(--palette-teal-900);
 }
 
 .panel-header {
