@@ -10,6 +10,9 @@
 :root {
   // Base colors with sRGB fallbacks
   --color-white: #fff;
+  --color-white-alpha-4: rgb(255 255 255 / 4%);
+  --color-white-alpha-15: rgb(255 255 255 / 15%);
+  --color-white-alpha-65: rgb(255 255 255 / 65%);
   --color-slate-1000: #141820;
   --color-slate-950: #1a202b;
   --color-slate-900: #1d2430;
@@ -24,34 +27,19 @@
   --color-slate-light: #dce4ef;
   --color-slate-muted: #b8c3d4;
   --color-gray-900: #35373a;
-  --color-gray-600: #57595e;
-  --color-gray-100: #e4e7ec;
   --color-blue-900: #20324b;
   --color-blue-600: #3d567b;
   --color-blue-300: #71adfd;
   --color-blue-200: #a7c8fb;
-  --color-blue-100: #dbe7fc;
   --color-cobalt-400: #4594ff;
   --color-green-900: #2b3b33;
-  --color-green-600: #485e53;
-  --color-green-100: #dee9e3;
   // A bright yellow-green
   --color-lime-300: #96e53e;
   --color-violet-900: #3b2f4a;
-  --color-violet-600: #65527a;
-  --color-violet-100: #ece2f6;
   --color-red-900: #4d2c2a;
-  --color-red-600: #7c4a46;
-  --color-red-100: #f8e0de;
   --color-orange-900: #48311f;
-  --color-orange-600: #765033;
-  --color-orange-100: #f5e3d7;
   --color-yellow-900: #3d371a;
-  --color-yellow-600: #635a2d;
-  --color-yellow-100: #ece8d5;
   --color-teal-900: #1b3d3d;
-  --color-teal-600: #306363;
-  --color-teal-100: #d6ecec;
   --color-black-alpha-28: rgb(0 0 0 / 28%);
 
   // Widen the same palette on displays that support Display P3
@@ -67,33 +55,18 @@
     --color-slate-400: oklch(0.5586 0.0448 258.8993);
     --color-slate-300: oklch(0.6131 0.047 259.254);
     --color-gray-900: oklch(0.335 0.006 265);
-    --color-gray-600: oklch(0.465 0.008 265);
-    --color-gray-100: oklch(0.927 0.008 265);
     --color-blue-900: oklch(0.3141 0.0526 256.7811);
     --color-blue-600: oklch(0.4501 0.0704 257.6675);
     --color-blue-300: oklch(0.74 0.163 256);
     --color-blue-200: oklch(0.8269 0.0829 258.756);
-    --color-blue-100: oklch(0.9251 0.0325 261.91);
     --color-cobalt-400: oklch(0.67 0.189 257);
     --color-green-900: oklch(0.3362 0.0262 162.6998);
-    --color-green-600: oklch(0.4607 0.0327 163.7413);
-    --color-green-100: oklch(0.925 0.0148 161.7523);
     --color-lime-300: oklch(0.84 0.26 132);
     --color-violet-900: oklch(0.3313 0.0493 303.6382);
-    --color-violet-600: oklch(0.4742 0.0691 304.9796);
-    --color-violet-100: oklch(0.9275 0.0297 308.781);
     --color-red-900: oklch(0.335 0.05 24);
-    --color-red-600: oklch(0.465 0.069 24);
-    --color-red-100: oklch(0.926 0.027 24);
     --color-orange-900: oklch(0.335 0.045 57);
-    --color-orange-600: oklch(0.465 0.066 57);
-    --color-orange-100: oklch(0.928 0.026 57);
     --color-yellow-900: oklch(0.335 0.045 98);
-    --color-yellow-600: oklch(0.465 0.065 98);
-    --color-yellow-100: oklch(0.929 0.026 98);
     --color-teal-900: oklch(0.335 0.04 195);
-    --color-teal-600: oklch(0.465 0.055 195);
-    --color-teal-100: oklch(0.927 0.024 195);
   }
 
   // Site surfaces, text, and interactive controls
@@ -120,34 +93,24 @@
   --color-portrait-border: var(--color-slate-300);
   --color-menu-surface: var(--color-slate-900);
   --color-menu-border: var(--color-slate-500);
+  --color-menu-active-surface: var(--color-blue-900);
+  --color-menu-active-border: var(--color-blue-600);
   --color-entry-background: var(--color-slate-light);
+  --color-project-icon-background: var(--color-white);
+  --color-project-description: var(--color-white-alpha-65);
 
-  // Body, border, and icon colors for each panel variant
+  // Shared panel fallbacks when relative colors are unavailable
+  --color-panel-border: var(--color-white-alpha-15);
+  --color-panel-header-surface: var(--color-white-alpha-4);
+
+  // The surface color from which each panel variant derives its colors
   --color-panel-slate-surface: var(--color-card-background);
-  --color-panel-slate-border: var(--color-card-border);
-  --color-panel-slate-icon: var(--color-entry-background);
   --color-panel-gray-surface: var(--color-gray-900);
-  --color-panel-gray-border: var(--color-gray-600);
-  --color-panel-gray-icon: var(--color-gray-100);
   --color-panel-blue-surface: var(--color-blue-900);
-  --color-panel-blue-border: var(--color-blue-600);
-  --color-panel-blue-icon: var(--color-blue-100);
   --color-panel-green-surface: var(--color-green-900);
-  --color-panel-green-border: var(--color-green-600);
-  --color-panel-green-icon: var(--color-green-100);
   --color-panel-purple-surface: var(--color-violet-900);
-  --color-panel-purple-border: var(--color-violet-600);
-  --color-panel-purple-icon: var(--color-violet-100);
   --color-panel-red-surface: var(--color-red-900);
-  --color-panel-red-border: var(--color-red-600);
-  --color-panel-red-icon: var(--color-red-100);
   --color-panel-orange-surface: var(--color-orange-900);
-  --color-panel-orange-border: var(--color-orange-600);
-  --color-panel-orange-icon: var(--color-orange-100);
   --color-panel-yellow-surface: var(--color-yellow-900);
-  --color-panel-yellow-border: var(--color-yellow-600);
-  --color-panel-yellow-icon: var(--color-yellow-100);
   --color-panel-teal-surface: var(--color-teal-900);
-  --color-panel-teal-border: var(--color-teal-600);
-  --color-panel-teal-icon: var(--color-teal-100);
 }

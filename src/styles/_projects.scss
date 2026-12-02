@@ -264,8 +264,8 @@
     font-size: var(--font-size-14);
     font-weight: var(--font-weight-normal);
     line-height: 1.3;
-    // Use the icon tint at full opacity if relative colors aren't supported
-    color: var(--panel-color-icon-surface);
+    // Keep descriptions subdued if relative colors aren't supported
+    color: var(--color-project-description);
     // We must use oklab() instead of oklch() because there is a current
     // Chromium bug where the chroma is dropped when below a certain threshold
     // (see <https://crbug.com/581485540>)
