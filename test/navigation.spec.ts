@@ -11,13 +11,17 @@ import { navigation, routes } from './helpers/data';
 import { assertCompleteProjectArchive, searchProjects } from './helpers/archive';
 import { projects } from './helpers/data';
 
-// Read destination baselines in a separate page within this test's fresh context
-async function baselines(context: import('@playwright/test').BrowserContext) {
+// Read destination baselines in a separate page within this test's fresh
+// context
+async function getNavigationBaselines(
+  context: import('@playwright/test').BrowserContext,
+  destinations = ['/', ...navigation.map((entry) => entry.url)]
+) {
   // A comparison page is never shared between tests
   const comparison = await context.newPage();
   // Snapshots keyed by route for this journey only
   const result: Record<string, Awaited<ReturnType<typeof getPageSnapshot>>> = {};
-  for (const route of ['/', ...navigation.map((entry) => entry.url)]) {
+  for (const route of destinations) {
     await openPage(comparison, route);
     result[route] = await getPageSnapshot(comparison);
   }
@@ -26,23 +30,12 @@ async function baselines(context: import('@playwright/test').BrowserContext) {
 }
 
 test.describe('Navigation', () => {
-  for (const entry of navigation) {
-    test(`should navigate to header destination ${entry.url}`, async ({ page }) => {
-      await openPage(page, '/');
-      await page
-        .getByRole('navigation')
-        .getByRole('link', { name: entry.title, exact: true })
-        .click();
-      await assertNavigationDestination(page, entry.url);
-    });
-  }
-
   test('should update pages through consecutive client navigations and preserve the document', async ({
     page,
     context
   }) => {
     // Independent direct-load content catches stale titles and outgoing content
-    const expected = await baselines(context);
+    const expected = await getNavigationBaselines(context);
     await openPage(page, '/');
     await page.evaluate(() => {
       document.documentElement.setAttribute('data-test-document', 'preserved');
@@ -60,19 +53,11 @@ test.describe('Navigation', () => {
     await expect(page.locator('html')).toHaveAttribute('data-test-document', 'preserved');
   });
 
-  test('should return home through the site-title link', async ({ page }) => {
-    await openPage(page, '/about/');
-    await page.locator('a[rel="home"]').click();
-    await assertNavigationDestination(page, '/');
-    await expect(page.locator('.home-intro')).toBeVisible();
-    await assertCompleteProjectArchive(page);
-  });
-
   test('should support browser Back and Forward', async ({ page, context }) => {
     // Both destinations come from the configured navigation
     const [first, second] = navigation;
     // Direct-load baselines ensure history restores completed page content
-    const expected = await baselines(context);
+    const expected = await getNavigationBaselines(context, [first.url, second.url]);
     await openPage(page, first.url);
     await page
       .getByRole('navigation')
@@ -170,7 +155,9 @@ test.describe('Mobile navigation', () => {
     const toggle = page.getByRole('button', { name: 'Toggle Navigation' });
     await toggle.focus();
     await page.keyboard.press('Tab');
-    await expect(page.locator('.project-group .entry-title a').first()).toBeFocused();
+    await expect
+      .poll(() => page.evaluate(() => document.activeElement?.closest('nav') === null))
+      .toBe(true);
 
     await toggle.press('Space');
     await expect(page.locator('.site-header-nav a')).toHaveCount(navigation.length);

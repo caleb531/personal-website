@@ -21,11 +21,15 @@ export function readSourceEntries<T extends Entry>(directory: string): T[] {
     );
 }
 
-// Source entries and configured display constraints; tests never mutate these values
+// Source entries and configured display constraints; tests never mutate these
+// values
 export const projects = readSourceEntries<ProjectEntry>('projects');
+// The featured groups and project order configured for the homepage
+export const projectGroups = projectConfig.groups;
 // The category columns as authored in the archive configuration
 export const columns = projectConfig.categoriesByColumn;
-// All contact Markdown entries indexed before applying the configured display order
+// All contact Markdown entries indexed before applying the configured display
+// order
 const contactEntries = readSourceEntries<Entry>('contact-links');
 // Contact entries in their configured display order
 export const contacts = contactConfig.contactLinks.map((id) => {

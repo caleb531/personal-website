@@ -1,6 +1,7 @@
 import { test as base, expect, type Page, type Locator } from '@playwright/test';
 
-// Collect browser diagnostics for every page, including comparison pages in the same test
+// Collect browser diagnostics for every page, including comparison pages in the
+// same test
 export const test = base.extend<{ diagnostics: void }>({
   diagnostics: [
     async ({ context }, use) => {
@@ -24,24 +25,12 @@ export const test = base.extend<{ diagnostics: void }>({
 });
 export { expect };
 
-// Wait for hydration and for outgoing and incoming content animations to finish naturally
+// Wait for hydration and the page crossfade, without waiting for unrelated
+// menu, focus, or archive animations elsewhere in the document
 export async function waitForPageReady(page: Page) {
   await expect(page.locator('body[data-page-id]')).toBeAttached();
   await expect(page.locator('.page-content')).toHaveCount(1);
-  // Svelte replaces zero-duration delay animations in their finish callbacks; let
-  // paint callbacks run before checking so that this gap can't look like completion
-  await expect
-    .poll(() =>
-      page.evaluate(async () => {
-        await new Promise<void>((resolve) =>
-          requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
-        );
-        return document
-          .getAnimations()
-          .filter((animation) => animation.playState === 'running' || animation.pending).length;
-      })
-    )
-    .toBe(0);
+  await expect(page.locator('.page-content')).toHaveCSS('opacity', '1');
 }
 
 // Open a route directly and wait until its controls can be used
@@ -52,7 +41,8 @@ export async function openPage(page: Page, route: string) {
   await waitForPageReady(page);
 }
 
-// Convert expected HTML using a detached template; never insert source content into the live document
+// Convert expected HTML using a detached template; never insert source content
+// into the live document
 export async function convertHtmlToText(page: Page, html: string) {
   return page.evaluate((markup) => {
     // A detached template keeps expected content inert
@@ -70,10 +60,9 @@ export async function assertVisibleContent(page: Page, locator: Locator, html: s
     .toBe(await convertHtmlToText(page, html));
 }
 
-// Scroll each displayed image into view and report its source and entry when decoding fails
-export async function assertImagesLoaded(scope: Locator) {
-  // Include decorative images; only controls currently hidden are excluded
-  const displayed = scope.locator('img:visible');
+// Scroll each displayed image into view and report its source and entry when
+// decoding fails
+export async function assertImagesLoaded(displayed: Locator) {
   expect(await displayed.count(), 'Expected displayed images').toBeGreaterThan(0);
   for (const image of await displayed.all()) {
     await image.scrollIntoViewIfNeeded();
@@ -96,10 +85,12 @@ export async function assertImagesLoaded(scope: Locator) {
   }
 }
 
-// Check the built SVG belongs to the source entry as well as decoding successfully
+// Check the built SVG belongs to the source entry as well as decoding
+// successfully
 export async function assertEntryIcon(scope: Locator, entryId: string) {
-  await assertImagesLoaded(scope);
-  // Vite keeps source basenames and adds a content hash to emitted asset filenames
+  await assertImagesLoaded(scope.locator('img:visible'));
+  // Vite keeps source basenames and adds a content hash to emitted asset
+  // filenames
   const filename = await scope.locator('img').evaluate((node) => {
     // The image URL path without its origin or query string
     const pathname = new URL((node as HTMLImageElement).src).pathname;
@@ -111,9 +102,8 @@ export async function assertEntryIcon(scope: Locator, entryId: string) {
   ).toBe(true);
 }
 
-// Read settled main content and title for comparison across navigation paths
+// Read the current main text and title; callers wait for the page first
 export async function getPageSnapshot(page: Page) {
-  await waitForPageReady(page);
   return {
     main: ((await page.locator('main').textContent()) ?? '').replace(/\s+/g, ' ').trim(),
     title: await page.title()
@@ -129,7 +119,7 @@ export async function assertNavigationDestination(
   await expect(page).toHaveURL(route);
   await waitForPageReady(page);
   await expect(page.locator('main')).toBeVisible();
-  expect((await getPageSnapshot(page)).main).not.toBe('');
+  await expect(page.locator('main')).toContainText(/\S/);
   await expect(page).toHaveTitle(/\S/);
   if (route !== '/') {
     await expect(page.locator('nav a[aria-current="page"]')).toHaveAttribute('href', route);

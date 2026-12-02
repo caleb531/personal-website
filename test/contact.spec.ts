@@ -17,16 +17,9 @@ test.describe('Contact page and footer', () => {
       await expect(card.locator('.entry-title a')).toHaveAttribute('href', contact.direct_url);
       await expect(card.locator('.entry-image')).toHaveAttribute('href', contact.direct_url);
       await assertEntryIcon(card, contact.id);
-    }
-  });
-
-  test('should render configured mailto destinations correctly', async ({ page }) => {
-    await openPage(page, '/contact/');
-    for (const contact of contacts.filter((entry) => entry.direct_url.startsWith('mailto:'))) {
-      await expect(
-        page.locator(`main [data-entry-id="${contact.id}"] .entry-title a`)
-      ).toHaveAttribute('href', contact.direct_url);
-      expect(new URL(contact.direct_url).pathname).not.toBe('');
+      if (contact.direct_url.startsWith('mailto:')) {
+        expect(new URL(contact.direct_url).pathname).not.toBe('');
+      }
     }
   });
 
