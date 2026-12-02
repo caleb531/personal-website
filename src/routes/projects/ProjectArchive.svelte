@@ -1,11 +1,12 @@
 <script lang="ts">
-  import SearchInput from '#routes/SearchInput.svelte';
   import projectMetadata from '#data/projects.json';
   import ProjectCategory from '#routes/projects/ProjectCategory.svelte';
   import { filterProjects } from '#routes/projects/projectSearch.ts';
+  import SearchInput from '#routes/SearchInput.svelte';
   import { noopTransition, projectFadeSlide } from '#routes/transitions.ts';
   import type { ProjectCategoryData, ProjectEntry, ProjectGroups } from '#routes/types.ts';
   import { groupBy } from 'es-toolkit';
+  import type { Snippet } from 'svelte';
   import { prefersReducedMotion } from 'svelte/motion';
   import MountObserver from '../MountObserver.svelte';
 
@@ -13,7 +14,7 @@
   interface Props {
     projects: ProjectEntry[];
     title: string;
-    description: string;
+    description: Snippet;
   }
 
   // The categories in the order and columns configured in the project data
@@ -51,7 +52,7 @@
 <section class="project-archive" aria-labelledby={archiveId}>
   <div class="project-archive-header">
     <h2 id={archiveId}>{title}</h2>
-    <p class="project-archive-description">{description}</p>
+    <p class="project-archive-description">{@render description()}</p>
     <form class="project-search-form" onsubmit={(event) => event.preventDefault()}>
       <SearchInput
         name="search"

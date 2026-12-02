@@ -42,13 +42,13 @@ for (const route of routes) {
 }
 
 test.describe('Homepage', () => {
-  test('should render its introduction', async ({ page }) => {
+  test('should render its introduction and archive description', async ({ page }) => {
     await openPage(page, '/');
-    // The bio and the overview of the project collection
-    const introParagraphs = page.locator('.home-intro p');
-    await expect(introParagraphs).toHaveText([/\S/, /\S/]);
-    await expect(introParagraphs.first()).toBeVisible();
-    await expect(introParagraphs.last()).toBeVisible();
+    await expect(page.locator('.home-intro p')).toBeVisible();
+    await expect(page.locator('.home-intro p')).toHaveText(/\S/);
+    await expect(
+      page.locator('.project-archive-description').getByRole('link', { name: 'LinkedIn' })
+    ).toBeVisible();
     await assertImagesLoaded(page.locator('.home-intro'));
   });
 });

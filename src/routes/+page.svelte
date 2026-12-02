@@ -20,27 +20,21 @@
 
   // Look up featured projects by the IDs listed in each group
   const projectsById = $derived(keyBy(data.projects, (project) => project.id));
+
+  // The external LinkedIn profile URL, if it is listed in the contact data
+  const linkedInUrl = $derived(
+    data.contactLinks.find((contactLink) => contactLink.id === 'linkedin')?.direct_url
+  );
 </script>
 
 <Panel as="section" class="home-intro" aria-labelledby="home-intro-title">
   <h2 id="home-intro-title">
     Web apps, tools, and experiments<strong>.</strong>
   </h2>
-  <div class="home-intro-copy">
-    <p>
-      I'm Caleb, a web developer who lives for Christ by building rich experiences for people and
-      businesses alike.
-    </p>
-    <p>
-      Below is my full collection of personal projects, consisting of single-page apps, CLI tools,
-      and full-on libraries. For an overview of my professional work, see my <a
-        // eslint-disable-next-line svelte/no-navigation-without-resolve
-        href={data.contactLinks.find((contactLink) => contactLink.id === 'linkedin')?.direct_url}
-      >
-        LinkedIn
-      </a>.
-    </p>
-  </div>
+  <p>
+    I'm Caleb, a web developer who lives for Christ by building rich experiences for people and
+    businesses alike.
+  </p>
   <img
     src={portraitFull}
     srcset="{portraitFullRetina} 2x"
@@ -66,9 +60,16 @@
 {/each}
 
 <div class="home-project-archive">
-  <ProjectArchive
-    projects={data.projects}
-    title="All Projects"
-    description="Most of these projects were built by hand, before ‘vibe coding’ had a name."
-  />
+  <ProjectArchive projects={data.projects} title="All Projects">
+    {#snippet description()}
+      Below is my full collection of personal projects, consisting of single-page apps, CLI tools,
+      and full-on libraries.
+      <br />
+      {#if linkedInUrl}
+        For an overview of my professional work, see my
+        <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+        <a href={linkedInUrl}>LinkedIn</a>.
+      {/if}
+    {/snippet}
+  </ProjectArchive>
 </div>

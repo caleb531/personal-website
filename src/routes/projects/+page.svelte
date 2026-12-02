@@ -6,8 +6,9 @@
   let { data }: PageProps = $props();
 </script>
 
-<ProjectArchive
-  projects={data.projects}
-  title={data.title}
-  description="This is a collection of projects I've developed in my spare time including one-pager web apps, Python programs, and JavaScript libraries."
-/>
+<ProjectArchive projects={data.projects} title={data.title}>
+  {#snippet description()}
+    This is a collection of projects I've developed in my spare time including one-pager web apps,
+    Python programs, and JavaScript libraries.
+  {/snippet}
+</ProjectArchive>
