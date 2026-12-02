@@ -42,10 +42,10 @@ h6 {
 }
 
 a {
-  color: var(--color-link);
+  color: var(--link-color);
   text-decoration: underline;
   &:hover {
-    color: var(--color-link-hover);
+    color: var(--link-color-hover);
   }
   a:focus {
     outline: none;
@@ -58,12 +58,12 @@ strong {
   background-color: transparent;
   font-weight: var(--font-weight-bold);
   letter-spacing: -1px;
-  color: var(--color-strong);
+  color: var(--strong-color);
 }
 
 // Style semantically-neutral bold text as simply colored text
 b {
-  color: var(--color-strong);
+  color: var(--strong-color);
 }
 
 p {
@@ -114,6 +114,6 @@ svg {
   display: inline-block;
   width: inherit;
   height: inherit;
-  fill: var(--color-text);
+  fill: var(--text-color);
   overflow: hidden;
 }

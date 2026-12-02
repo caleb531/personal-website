@@ -1,3 +1,10 @@
+:root {
+  // Shared colors for form fields and their surrounding controls
+  --input-background: var(--palette-slate-900);
+  --input-border-color: var(--palette-slate-400);
+  --input-placeholder-color: var(--text-muted-color);
+}
+
 label {
   margin-right: var(--space-10);
   font-family: inherit;
@@ -15,16 +22,16 @@ input[type='url'] {
   -webkit-appearance: none;
   appearance: none;
   padding: var(--space-8) var(--space-10);
-  color: var(--color-text);
-  background-color: var(--color-input-background);
+  color: var(--text-color);
+  background-color: var(--input-background);
   background-clip: padding-box;
-  border: solid 2px var(--color-input-border);
+  border: solid 2px var(--input-border-color);
   border-radius: 8px;
   font-family: inherit;
   font-size: var(--font-size-16);
   line-height: var(--line-height-m);
   &::placeholder {
-    color: var(--color-input-placeholder);
+    color: var(--input-placeholder-color);
   }
 }
 .search-input-container {
@@ -39,7 +46,7 @@ input[type='url'] {
   position: relative;
   width: fit-content;
   align-items: center;
-  color: var(--color-input-placeholder);
+  color: var(--input-placeholder-color);
   &::before {
     content: '';
     position: absolute;
@@ -69,7 +76,7 @@ input[type='url'] {
   }
 }
 input[type='search'] {
-  box-shadow: 0 5px 14px var(--color-shadow-light);
+  box-shadow: 0 5px 14px var(--shadow-color-light);
   // Hide Cancel (X) button on search fields
   &::-webkit-search-cancel-button {
     display: none;
@@ -88,10 +95,10 @@ input[type='search'] {
     display: none;
   }
   &:hover {
-    background-color: var(--color-card-background-subtle);
+    background-color: var(--surface-background-subtle);
   }
   &:hover:active {
-    background-color: var(--color-card-border);
+    background-color: var(--surface-border-color);
   }
   img {
     width: var(--search-clear-icon-size);

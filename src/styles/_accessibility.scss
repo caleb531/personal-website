@@ -16,7 +16,7 @@ a:focus-visible,
 a:focus-visible::after,
 button:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px var(--color-focus);
+  box-shadow: 0 0 0 2px var(--focus-color);
 }
 
 a,
@@ -33,7 +33,7 @@ textarea {
   transition-timing-function: var(--focus-transition-timing-function);
   &:focus-visible {
     outline: none;
-    border-color: var(--color-focus);
+    border-color: var(--focus-color);
   }
 }
 
@@ -60,12 +60,12 @@ a.skip-to-main-content {
   background-clip: padding-box;
   border-radius: 10px;
   padding: var(--space-12) var(--space-20);
-  background-color: var(--color-card-background);
+  background-color: var(--surface-background);
   font-size: var(--font-size-20);
   font-weight: var(--font-weight-normal);
   text-decoration: none;
-  color: var(--color-text);
-  filter: drop-shadow(0 1px 10px var(--color-shadow-light));
+  color: var(--text-color);
+  filter: drop-shadow(0 1px 10px var(--shadow-color-light));
   &:focus-visible {
     opacity: 1;
     top: var(--space-10);

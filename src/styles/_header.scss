@@ -6,7 +6,7 @@
   align-items: center;
   min-height: 79px;
   margin-bottom: var(--space-30);
-  border-bottom: 1px solid var(--color-card-border);
+  border-bottom: 1px solid var(--surface-border-color);
 
   @include layout(hybrid) {
     // The shared width and height of the portrait and menu button on mobile
@@ -22,7 +22,7 @@
       content: '';
       grid-area: 1 / 1 / 2 / -1;
       align-self: end;
-      border-bottom: 1px solid var(--color-card-border);
+      border-bottom: 1px solid var(--surface-border-color);
       pointer-events: none;
     }
   }
@@ -34,7 +34,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-12);
-  color: var(--color-text);
+  color: var(--text-color);
   text-decoration: none;
   z-index: 1;
 }
@@ -42,7 +42,7 @@
 .site-header-image {
   flex: none;
   border-radius: 7px;
-  box-shadow: 0 0 10px var(--color-shadow-light);
+  box-shadow: 0 0 10px var(--shadow-color-light);
 
   @include layout(hybrid) {
     width: var(--site-header-mobile-item-size);

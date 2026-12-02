@@ -1,5 +1,13 @@
 @use 'responsive' as *;
 
+.site-header {
+  // Shared colors for the navigation menu and its toggle
+  --menu-background: var(--palette-slate-900);
+  --menu-border-color: var(--palette-slate-500);
+  --menu-background-expanded: var(--palette-blue-900);
+  --menu-border-color-expanded: var(--palette-blue-600);
+}
+
 .site-header-nav {
   grid-area: 1 / 2;
 
@@ -39,7 +47,7 @@
   a {
     display: block;
     padding: var(--space-8);
-    color: var(--color-text-muted);
+    color: var(--text-muted-color);
     font-size: var(--font-size-16);
     font-weight: var(--font-weight-normal);
     // Keep the underline present so its color can fade in and out
@@ -49,8 +57,8 @@
 
     &[aria-current='page'],
     &:hover {
-      color: var(--color-text);
-      text-decoration-color: var(--color-text);
+      color: var(--text-color);
+      text-decoration-color: var(--text-color);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -62,17 +70,17 @@
     display: block;
     margin-top: var(--space-10);
     padding: var(--space-2) var(--space-12);
-    border: 1px solid var(--color-menu-border);
+    border: 1px solid var(--menu-border-color);
     border-radius: 12px;
-    background: var(--color-menu-surface);
+    background: var(--menu-background);
 
     li + li {
-      border-top: 1px solid var(--color-card-border);
+      border-top: 1px solid var(--surface-border-color);
     }
 
     a {
       padding: var(--space-12) var(--space-8);
-      color: var(--color-text);
+      color: var(--text-color);
     }
   }
 }
@@ -88,14 +96,14 @@
     width: var(--site-header-mobile-item-size);
     height: var(--site-header-mobile-item-size);
     padding: 0;
-    border: 1px solid var(--color-menu-border);
+    border: 1px solid var(--menu-border-color);
     border-radius: 8px;
-    background: var(--color-menu-surface);
+    background: var(--menu-background);
     cursor: pointer;
 
     &[aria-expanded='true'] {
-      border-color: var(--color-menu-active-border);
-      background: var(--color-menu-active-surface);
+      border-color: var(--menu-border-color-expanded);
+      background: var(--menu-background-expanded);
 
       .nav-toggle-icon-open {
         opacity: 0;

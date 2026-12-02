@@ -1,47 +1,54 @@
 @use 'colors';
 
+// The solid background assigned to each supported panel variant
+$panel-backgrounds: (
+  'slate': var(--surface-background),
+  'gray': var(--palette-gray-900),
+  'blue': var(--palette-blue-900),
+  'green': var(--palette-green-900),
+  'purple': var(--palette-violet-900),
+  'red': var(--palette-red-900),
+  'orange': var(--palette-orange-900),
+  'yellow': var(--palette-yellow-900),
+  'teal': var(--palette-teal-900)
+);
+
 .panel {
   // The solid surface base color supplies both the fallback background and
   // header tint
-  --panel-color-surface-base: var(--color-card-background);
-  --panel-color-surface: var(--panel-color-surface-base);
+  --panel-background-color: var(--surface-background);
+  --panel-background: var(--panel-background-color);
   // The neutral border when relative colors are unavailable
-  --panel-color-border: var(--color-panel-border);
-  // The white icon surface when relative colors are unavailable
-  --panel-color-icon-surface: var(--color-project-icon-background);
+  --panel-border-color: var(--palette-white-alpha-15);
   --panel-radius: 12px;
 
-  border: 1px solid var(--panel-color-border, var(--color-card-border));
+  border: 1px solid var(--panel-border-color, var(--surface-border-color));
   border-radius: var(--panel-radius);
-  background: var(--panel-color-surface, var(--color-card-background));
+  background: var(--panel-background, var(--surface-background));
 
   @include colors.supports-relative-oklab {
     // Darken the far edge without deriving a hue; affected Chromium versions
     // can drop the hue when converting a low-chroma hex color to OKLCH
     // See <https://crbug.com/581485540>
-    --panel-color-surface: linear-gradient(
+    --panel-background: linear-gradient(
       to right,
-      var(--panel-color-surface-base),
-      oklab(from var(--panel-color-surface-base) calc(l - 0.035) a b)
+      var(--panel-background-color),
+      oklab(from var(--panel-background-color) calc(l - 0.035) a b)
     );
 
     // Lighten the surface for the border while preserving its tint
-    --panel-color-border: oklab(from var(--panel-color-surface-base) calc(l + 0.15) a b);
-    // Use a pale version of the surface tint behind project icons
-    --panel-color-icon-surface: oklab(
-      from var(--panel-color-surface-base) 0.93 calc(a * 0.6) calc(b * 0.6)
-    );
+    --panel-border-color: oklab(from var(--panel-background-color) calc(l + 0.15) a b);
 
     // Lighten the panel border color for links while preserving its tint
-    --color-link: oklab(from var(--panel-color-border) calc(l + 0.25) a b);
-    --color-link-hover: oklab(from var(--panel-color-border) calc(l + 0.35) a b);
+    --link-color: oklab(from var(--panel-border-color) calc(l + 0.25) a b);
+    --link-color-hover: oklab(from var(--panel-border-color) calc(l + 0.35) a b);
   }
 }
 
 // Keep variant defaults easy for individual panels to override
-@each $color in 'slate', 'gray', 'blue', 'green', 'purple', 'red', 'orange', 'yellow', 'teal' {
+@each $color, $background in $panel-backgrounds {
   .panel:where([data-panel-color='#{$color}']) {
-    --panel-color-surface-base: var(--color-panel-#{$color}-surface);
+    --panel-background-color: #{$background};
   }
 }
 
@@ -49,26 +56,29 @@
   // Match the top corners inside the panel's one-pixel border
   --panel-header-radius: calc(var(--panel-radius, 12px) - 1px);
   // Lighten the panel surface if relative colors are unavailable
-  --panel-header-surface: var(--color-panel-header-surface);
+  --panel-header-background: var(--palette-white-alpha-4);
 
-  border-bottom: 1px solid var(--panel-color-border, var(--color-card-border));
+  border-bottom: 1px solid var(--panel-border-color, var(--surface-border-color));
   border-radius: var(--panel-header-radius) var(--panel-header-radius) 0 0;
-  background: var(--panel-header-surface);
+  background: var(--panel-header-background);
 
   // Keep both ends lighter than the body while retaining its chroma and hue
   @include colors.supports-relative-oklab {
-    --panel-header-surface: linear-gradient(
+    --panel-header-background: linear-gradient(
       to right,
-      oklab(from var(--panel-color-surface-base) calc(l + 0.04) a b),
-      oklab(from var(--panel-color-surface-base) calc(l + 0.01) a b)
+      oklab(from var(--panel-background-color) calc(l + 0.04) a b),
+      oklab(from var(--panel-background-color) calc(l + 0.01) a b)
     );
   }
 }
 .panel-header-meta {
-  color: var(--color-text-muted);
+  // The supporting header text falls back to the shared muted text color
+  --panel-header-meta-color: var(--text-muted-color);
+
+  color: var(--panel-header-meta-color);
 
   @include colors.supports-relative-oklab {
     // Keep header metadata at or above 4.5:1 across the panel palette
-    color: oklab(from var(--panel-color-border) calc(l + 0.29) a b);
+    --panel-header-meta-color: oklab(from var(--panel-border-color) calc(l + 0.29) a b);
   }
 }

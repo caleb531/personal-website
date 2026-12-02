@@ -1,19 +1,22 @@
 @use 'responsive' as *;
 
 .home-intro {
+  // The two solid colors used by the hero background gradient
+  --hero-background-color-start: var(--palette-slate-850);
+  --hero-background-color-end: var(--palette-slate-700);
   // The text takes the first column; the portrait spans both rows
-  --panel-color-surface: linear-gradient(
+  --panel-background: linear-gradient(
     110deg,
-    var(--color-hero-start) 45%,
-    var(--color-hero-end)
+    var(--hero-background-color-start) 45%,
+    var(--hero-background-color-end)
   );
-  --panel-color-border: var(--color-hero-border);
+  --panel-border-color: var(--palette-slate-500);
   --panel-radius: 18px;
   // The portrait column stays the same width within each layout
   --home-intro-portrait-size: 220px;
   // Make the period and other strong text more prominent
-  --color-strong: var(--color-blue-300);
-  --color-link: var(--color-strong);
+  --strong-color: var(--palette-blue-300);
+  --link-color: var(--strong-color);
 
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--home-intro-portrait-size);
@@ -44,7 +47,7 @@
     align-self: start;
     max-width: 34rem;
     margin: 0;
-    color: var(--color-text-muted);
+    color: var(--text-muted-color);
     font-size: var(--font-size-18);
     font-weight: var(--font-weight-normal);
   }
@@ -87,10 +90,13 @@
 }
 
 .home-intro-photo {
+  // The border around the portrait in the hero
+  --portrait-border-color: var(--palette-slate-300);
+
   grid-area: 1 / 2 / 3;
   width: 100%;
   height: auto;
-  border: 1px solid var(--color-portrait-border);
+  border: 1px solid var(--portrait-border-color);
   border-radius: 12px;
 
   @include layout(hybrid) {
@@ -105,7 +111,7 @@
 .home-project-archive {
   margin-top: var(--space-30);
   padding-top: var(--space-24);
-  border-top: 1px solid var(--color-card-border);
+  border-top: 1px solid var(--surface-border-color);
 
   @include layout(hybrid) {
     margin-top: var(--space-20);
