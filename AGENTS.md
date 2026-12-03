@@ -1,11 +1,11 @@
 This project is my personal website, built using SvelteKit.
 
-After making changes, run:
+After making changes, run each of the following scripts only when needed,
+either because files relevant to that script changed or because you judge
+that running it is warranted:
 
 - `pnpm format`
 - `pnpm lint`
 - `pnpm check`
 - `pnpm build`
 - `pnpm test`
-
-All variables, functions, and other definitions should be accompanied by thoughtful code comments. Do not end comments with periods; if you need multiple clauses, use semicolons.
