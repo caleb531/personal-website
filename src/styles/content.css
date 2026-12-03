@@ -1,0 +1,119 @@
+/* Page content styling */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  clear: both;
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-m);
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  margin: var(--space-32) 0;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  margin: 0 0 var(--space-24);
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+  margin: var(--space-24) 0;
+}
+
+h4 {
+  font-size: var(--font-size-h4);
+  margin: var(--space-24) 0;
+}
+
+h5 {
+  font-size: var(--font-size-h5);
+  margin: var(--space-30) 0;
+}
+
+h6 {
+  font-size: var(--font-size-h6);
+  margin: var(--space-32) 0;
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: underline;
+  &:hover {
+    color: var(--link-color-hover);
+  }
+  a:focus {
+    outline: none;
+  }
+}
+
+/* Style strong text as an accent without changing the text's footprint */
+strong {
+  padding: 0;
+  background-color: transparent;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -1px;
+  color: var(--strong-color);
+}
+
+/* Style semantically-neutral bold text as simply colored text */
+b {
+  color: var(--strong-color);
+}
+
+p {
+  margin: 0;
+  font-size: var(--font-size-prose);
+  line-height: var(--line-height-l);
+  margin-top: var(--space-24);
+  .page > &:first-child {
+    margin-top: 0;
+  }
+  .page > &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+ol,
+ul {
+  margin: var(--space-16) 0;
+  padding: 0 0 0 var(--space-40);
+}
+
+ul {
+  list-style-type: square;
+}
+
+li {
+  font-size: var(--font-size-prose);
+}
+
+nav ul,
+nav ol {
+  list-style: none;
+  list-style-image: none;
+}
+
+li > ul,
+li > ol {
+  margin: 0;
+}
+
+img {
+  -ms-interpolation-mode: bicubic;
+  border-width: 0;
+  vertical-align: middle;
+}
+
+svg {
+  display: inline-block;
+  width: inherit;
+  height: inherit;
+  fill: var(--text-color);
+  overflow: hidden;
+}

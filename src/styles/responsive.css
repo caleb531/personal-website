@@ -1,0 +1,3 @@
+/* Responsive widths */
+@custom-media --layout-hybrid (max-width: 768px);
+@custom-media --layout-compact (max-width: 540px);

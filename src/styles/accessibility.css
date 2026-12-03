@@ -1,0 +1,100 @@
+:root {
+  --focus-transition-duration: 150ms;
+  --focus-transition-timing-function: ease-in-out;
+}
+
+a,
+a::after,
+button {
+  transition-duration: var(--focus-transition-duration);
+  transition-timing-function: var(--focus-transition-timing-function);
+  border-radius: var(--panel-radius, 5px);
+}
+
+/* Put the shared focus ring on the controls that can receive focus */
+a:focus-visible,
+a:focus-visible::after,
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--focus-color);
+}
+
+a,
+a::after {
+  transition-property: color, opacity, box-shadow, text-decoration-color;
+}
+button {
+  transition-property: background-color, opacity, box-shadow;
+}
+input,
+textarea {
+  transition-property: border-color;
+  transition-duration: var(--focus-transition-duration);
+  transition-timing-function: var(--focus-transition-timing-function);
+  &:focus-visible {
+    outline: none;
+    border-color: var(--focus-color);
+  }
+}
+
+/* Hide some labels from the UI but still be readable by screen readers */
+.accessibility-only {
+  position: absolute;
+  top: -1000px;
+  left: -10000px;
+}
+
+/*
+For screen readers, adding a hidden "Skip to Main Content" link at the top of
+the page can help screen reader users jump to the page content; for more, see
+<https://accessibility.oit.ncsu.edu/it-accessibility-at-nc-state/developers/accessibility-handbook/mouse-and-keyboard-events/skip-to-main-content/>
+*/
+a.skip-to-main-content {
+  opacity: 0;
+  z-index: 1000;
+  transition:
+    opacity var(--focus-transition-duration) var(--focus-transition-timing-function),
+    box-shadow var(--focus-transition-duration) var(--focus-transition-timing-function),
+    top var(--focus-transition-duration) var(--focus-transition-timing-function)
+      var(--focus-transition-duration),
+    left var(--focus-transition-duration) var(--focus-transition-timing-function)
+      var(--focus-transition-duration);
+  background-clip: padding-box;
+  border-radius: 10px;
+  padding: var(--space-12) var(--space-20);
+  background-color: var(--surface-background);
+  font-size: var(--font-size-20);
+  font-weight: var(--font-weight-normal);
+  text-decoration: none;
+  color: var(--text-color);
+  filter: drop-shadow(0 1px 10px var(--shadow-color-light));
+  &:focus-visible {
+    opacity: 1;
+    top: var(--space-10);
+    left: var(--space-10);
+    transition:
+      opacity var(--focus-transition-duration) var(--focus-transition-timing-function),
+      box-shadow var(--focus-transition-duration) var(--focus-transition-timing-function);
+  }
+}
+
+/*
+Per <https://github.com/sveltejs/kit/issues/11993>, move the Svelte announcer
+inline styles to a CSS stylesheet to eliminate CSP issues
+*/
+#svelte-announcer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+  width: 1px;
+  height: 1px;
+  /*
+  Override the font-size:0 declaration on the <body> to ensure that the
+  Svelte announcer is visible in the accessibility tree
+  */
+  font-size: var(--font-size-16);
+}

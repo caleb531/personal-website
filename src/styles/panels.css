@@ -1,0 +1,102 @@
+.panel {
+  /*
+  The solid surface base color supplies both the fallback background and
+  header tint
+  */
+  --panel-background-color: var(--surface-background);
+  --panel-background: var(--panel-background-color);
+  /* The neutral border when relative colors are unavailable */
+  --panel-border-color: var(--palette-white-alpha-15);
+  --link-color: var(--palette-blue-300);
+  --link-color-hover: var(--palette-blue-200);
+  --panel-radius: 12px;
+
+  border: 1px solid var(--panel-border-color, var(--surface-border-color));
+  border-radius: var(--panel-radius);
+  background: var(--panel-background, var(--surface-background));
+
+  @apply --supports-relative-oklab {
+    /*
+    Darken the far edge without deriving a hue; affected Chromium versions
+    can drop the hue when converting a low-chroma hex color to OKLCH
+    See <https://crbug.com/581485540>
+    */
+    --panel-background: linear-gradient(
+      to right,
+      var(--panel-background-color),
+      oklab(from var(--panel-background-color) calc(l - 0.035) a b)
+    );
+
+    /* Lighten the surface for the border while preserving its tint */
+    --panel-border-color: oklab(from var(--panel-background-color) calc(l + 0.15) a b);
+
+    /* Lighten the panel border color for links while preserving its tint */
+    --link-color: oklab(from var(--panel-border-color) calc(l + 0.25) a b);
+    --link-color-hover: oklab(from var(--panel-border-color) calc(l + 0.35) a b);
+  }
+}
+
+/*
+Panel color variants; slate uses the shared surface background, while the
+other colors use their darkest palette shade; :where() adds zero specificity
+regardless of its contents, allowing these defaults to be easily overridden
+at a component level
+*/
+.panel:where([data-panel-color='slate']) {
+  --panel-background-color: var(--surface-background);
+}
+.panel:where([data-panel-color='gray']) {
+  --panel-background-color: var(--palette-gray-900);
+}
+.panel:where([data-panel-color='blue']) {
+  --panel-background-color: var(--palette-blue-900);
+}
+.panel:where([data-panel-color='green']) {
+  --panel-background-color: var(--palette-green-900);
+}
+.panel:where([data-panel-color='purple']) {
+  --panel-background-color: var(--palette-violet-900);
+}
+.panel:where([data-panel-color='red']) {
+  --panel-background-color: var(--palette-red-900);
+}
+.panel:where([data-panel-color='orange']) {
+  --panel-background-color: var(--palette-orange-900);
+}
+.panel:where([data-panel-color='yellow']) {
+  --panel-background-color: var(--palette-yellow-900);
+}
+.panel:where([data-panel-color='teal']) {
+  --panel-background-color: var(--palette-teal-900);
+}
+
+.panel-header {
+  /* Match the top corners inside the panel's one-pixel border */
+  --panel-header-radius: calc(var(--panel-radius, 12px) - 1px);
+  /* Lighten the panel surface if relative colors are unavailable */
+  --panel-header-background: var(--palette-white-alpha-4);
+
+  border-bottom: 1px solid var(--panel-border-color, var(--surface-border-color));
+  border-radius: var(--panel-header-radius) var(--panel-header-radius) 0 0;
+  background: var(--panel-header-background);
+
+  /* Keep both ends lighter than the body while retaining its chroma and hue */
+  @apply --supports-relative-oklab {
+    --panel-header-background: linear-gradient(
+      to right,
+      oklab(from var(--panel-background-color) calc(l + 0.04) a b),
+      oklab(from var(--panel-background-color) calc(l + 0.01) a b)
+    );
+  }
+}
+.panel-header-meta {
+  /* The supporting header text falls back to the shared muted text color */
+  --panel-header-meta-color: var(--text-muted-color);
+
+  color: var(--panel-header-meta-color);
+
+  @apply --supports-relative-oklab {
+    /* Keep header metadata at or above 4.5:1 across the panel palette */
+    --panel-header-meta-color: oklab(from var(--panel-border-color) calc(l + 0.29) a b);
+  }
+}

@@ -1,8 +1,8 @@
-import type { ContactLinkEntry, Entry, ProjectEntry, WebsiteEntry } from '#routes/types.ts';
+import type { ContactLinkEntry, Entry, ProjectEntry } from '#routes/types.ts';
 import path from 'node:path';
 import { parseEntryDataFromString } from './utilities.server';
 
-type EntryType = 'contact_link' | 'project' | 'website';
+type EntryType = 'contact_link' | 'project';
 type GlobMap = Record<string, () => Promise<unknown>>;
 type EntriesByTypeMap = Record<EntryType, GlobMap>;
 
@@ -10,8 +10,7 @@ type EntriesByTypeMap = Record<EntryType, GlobMap>;
 // (plural) name of the directory containing the entries of that type
 const entryTypeToDirName: Record<EntryType, string> = {
   contact_link: 'contact-links',
-  project: 'projects',
-  website: 'websites'
+  project: 'projects'
 };
 
 // A map where each key name is a specific entry type (e.g. project) and each
@@ -21,8 +20,7 @@ const entryTypeToDirName: Record<EntryType, string> = {
 // Use project-root paths so the glob keys match the icon paths below
 const entriesByType: EntriesByTypeMap = {
   contact_link: import.meta.glob('/src/contact-links/*.md', { query: '?raw', import: 'default' }),
-  project: import.meta.glob('/src/projects/*.md', { query: '?raw', import: 'default' }),
-  website: import.meta.glob('/src/websites/*.md', { query: '?raw', import: 'default' })
+  project: import.meta.glob('/src/projects/*.md', { query: '?raw', import: 'default' })
 };
 
 // A map where each key name is a specific entry type (e.g. project) and each
@@ -76,8 +74,4 @@ export async function getProjects(): Promise<ProjectEntry[]> {
 
 export async function getContactLinks(): Promise<ContactLinkEntry[]> {
   return getEntries<ContactLinkEntry>('contact_link');
-}
-
-export async function getWebsiteEntries(): Promise<WebsiteEntry[]> {
-  return getEntries<WebsiteEntry>('website');
 }

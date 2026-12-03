@@ -1,0 +1,61 @@
+.site-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 79px;
+  margin-bottom: var(--space-30);
+  border-bottom: 1px solid var(--surface-border-color);
+
+  @media (--layout-hybrid) {
+    /* The shared width and height of the portrait and menu button on mobile */
+    --site-header-mobile-item-size: 44px;
+
+    /* Let the mobile menu take a second grid row and push the page down */
+    grid-template-rows: 65px auto;
+    min-height: 0;
+    margin-bottom: var(--space-15);
+    border-bottom: 0;
+
+    &::after {
+      content: '';
+      grid-area: 1 / 1 / 2 / -1;
+      align-self: end;
+      border-bottom: 1px solid var(--surface-border-color);
+      pointer-events: none;
+    }
+  }
+}
+
+.site-title-link {
+  grid-area: 1 / 1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+  color: var(--text-color);
+  text-decoration: none;
+  z-index: 1;
+}
+
+.site-header-image {
+  flex: none;
+  border-radius: 7px;
+  box-shadow: 0 0 10px var(--shadow-color-light);
+
+  @media (--layout-hybrid) {
+    width: var(--site-header-mobile-item-size);
+    height: var(--site-header-mobile-item-size);
+  }
+}
+
+.site-title {
+  margin: 0;
+  font-size: var(--font-size-26);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+  letter-spacing: -0.03em;
+
+  @media (--layout-hybrid) {
+    font-size: var(--font-size-22);
+  }
+}

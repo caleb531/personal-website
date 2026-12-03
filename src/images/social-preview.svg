@@ -5,10 +5,17 @@
   <!-- group containing self portrait and text; the top-left corner is relative to the top-left corner of the (unrounded) self portrait image -->
   <g transform="translate(100, 65)">
 
-    <!-- website title and subtitle -->
-    <g font-family="Roboto" text-anchor="start" font-weight="600" fill="#6ca540">
+    <!-- Bring out the greens in the foliage behind the portrait -->
+    <linearGradient id="text-gradient" gradientUnits="userSpaceOnUse" x1="220" y1="0" x2="660" y2="160">
+      <stop offset="0%" stop-color="#3f6739" />
+      <stop offset="45%" stop-color="#4c7a44" />
+      <stop offset="100%" stop-color="#58884e" />
+    </linearGradient>
+
+    <!-- Center the visible title and subtitle together against the portrait -->
+    <g transform="translate(0, -3.5)" font-family="Roboto" text-anchor="start" font-weight="600" fill="url(#text-gradient)">
       <text x="220" y="84" font-size="100">Caleb Evans</text>
-      <text x="225" y="158" font-size="56">Coder for Christ</text>
+      <text x="225" y="158" font-size="50">Quality software for Christ's glory</text>
     </g>
 
   <!-- self portrait -->

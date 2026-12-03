@@ -5,6 +5,7 @@
   import portrait from '#images/self-portrait-v7.jpg?w=60&imagetools';
   import Navigation from '#routes/Navigation.svelte';
 
+  // The default portrait size in CSS pixels; the retina asset is twice as wide
   const headerImageSize = 60;
 </script>
 
@@ -13,7 +14,7 @@
     <img
       class="site-header-image"
       src={portrait}
-      srcSet="{portraitRetina} 2x"
+      srcset="{portraitRetina} 2x"
       width={headerImageSize}
       height={headerImageSize}
       alt=""

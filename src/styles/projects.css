@@ -1,0 +1,321 @@
+/* Prevent scroll jumps when no results are returned from a project search */
+[data-page-id='home'],
+[data-page-id='projects'] {
+  min-height: 1200px;
+}
+
+.project-group {
+  margin-top: var(--space-28);
+
+  h2 {
+    margin: 0;
+    font-size: var(--font-size-24);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  > p {
+    margin: var(--space-4) 0 var(--space-12);
+    color: var(--text-muted-color);
+    font-size: var(--font-size-16);
+  }
+
+  @media (--layout-hybrid) {
+    margin-top: var(--space-20);
+
+    h2 {
+      font-size: var(--font-size-22);
+    }
+
+    > p {
+      font-size: var(--font-size-14);
+    }
+  }
+}
+
+.project-group-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-16);
+
+  @media (--layout-hybrid) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+}
+
+.project-archive-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'title title'
+    'description description'
+    'search count';
+  gap: var(--space-12) var(--space-32);
+  align-items: center;
+  margin-bottom: var(--space-16);
+
+  h2 {
+    grid-area: title;
+    margin: 0;
+  }
+
+  @media (--layout-hybrid) {
+    grid-template-areas:
+      'title count'
+      'description description'
+      'search search';
+    gap: var(--space-8) var(--space-12);
+  }
+}
+
+.home-project-archive .project-archive-header h2 {
+  font-size: var(--font-size-34);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  /* Allow the heading to reflow beside the result count at larger text sizes */
+  overflow-wrap: anywhere;
+
+  @media (--layout-hybrid) {
+    font-size: var(--font-size-28);
+  }
+}
+
+.project-archive-description {
+  grid-area: description;
+  margin: 0;
+}
+
+.home-project-archive .project-archive-description {
+  color: var(--text-muted-color);
+  font-size: var(--font-size-16);
+
+  @media (--layout-hybrid) {
+    font-size: var(--font-size-15);
+  }
+}
+
+.project-search-form {
+  grid-area: search;
+  .search-input-container {
+    width: 100%;
+  }
+
+  input {
+    width: 100%;
+    min-width: 0;
+    min-height: 49px;
+    font-size: var(--font-size-16);
+
+    @media (--layout-hybrid) {
+      min-height: 44px;
+    }
+  }
+
+  @media (scripting: none) {
+    display: none;
+  }
+}
+
+.project-search-result-count {
+  grid-area: count;
+  margin: 0;
+  color: var(--text-muted-color);
+  font-size: var(--font-size-15);
+  text-align: right;
+
+  strong {
+    margin: 0;
+    color: var(--text-color);
+    font-weight: 700;
+    letter-spacing: normal;
+  }
+
+  @media (--layout-hybrid) {
+    font-size: var(--font-size-14);
+  }
+}
+
+/* Preserve the configured category order within each column */
+.project-category-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-16);
+
+  @media (--layout-hybrid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.project-category {
+  --panel-radius: 10px;
+
+  margin-bottom: var(--space-16);
+}
+
+.project-category > .panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-14);
+  font-size: var(--font-size-14);
+  font-weight: 700;
+
+  h3 {
+    margin: 0;
+    color: var(--text-color);
+    font-size: var(--font-size-24);
+    font-weight: inherit;
+    line-height: 1.15;
+  }
+}
+
+.project-category-listing {
+  padding-block: var(--space-4);
+}
+
+.project.entry {
+  /* Shared colors for project icons and descriptions in both placements */
+  --project-icon-background: var(--palette-white);
+  --project-description-color: var(--palette-white-alpha-65);
+
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  gap: var(--space-10);
+
+  @apply --supports-relative-oklab {
+    /*
+    Keep project icons pale while retaining the enclosing panel's tint
+    Use OKLab to avoid the low-chroma OKLCH bug in Chromium
+    See <https://crbug.com/581485540>
+    */
+    --project-icon-background: oklab(
+      from var(--panel-background-color) 0.93 calc(a * 0.6) calc(b * 0.6)
+    );
+    /* Keep descriptions softer than the panel's supporting header text */
+    --project-description-color: oklab(from var(--project-icon-background) l a b / 0.75);
+  }
+
+  .project-category & {
+    --panel-radius: 5px;
+    padding: var(--space-10) var(--space-14);
+    align-items: flex-start;
+  }
+
+  .entry-image {
+    /* Keep icon tiles square using the same dimensions in both placements */
+    --project-icon-size: 50px;
+    width: var(--project-icon-size);
+    height: var(--project-icon-size);
+    border-radius: 7px;
+    background: var(--project-icon-background);
+    box-shadow: none;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  .entry-main {
+    min-width: 0;
+    padding: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .entry-title {
+    font-size: var(--font-size-16);
+    font-weight: 700;
+    line-height: 1.2;
+
+    a {
+      color: var(--text-color);
+      /* Keep the underline present so its color can fade in and out */
+      text-decoration: underline transparent;
+      text-underline-offset: 0.15em;
+      transition-property: box-shadow, text-decoration-color;
+
+      /*
+      Cover the article with the title link’s hit area so clicks and the
+      browser’s link menu work across the card; description links sit above it
+      */
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
+
+      &:hover,
+      &:focus-visible {
+        text-decoration-color: var(--text-color);
+      }
+
+      &:focus-visible {
+        box-shadow: none;
+
+        /* Draw the ring on the card's hit area so its shadow can transition */
+        &::after {
+          box-shadow: 0 0 0 2px var(--focus-color);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition-property: box-shadow;
+
+        /* Keep the card's focus ring immediate when motion is reduced */
+        &::after {
+          transition-duration: 0s;
+        }
+      }
+    }
+  }
+
+  .entry-desc {
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.3;
+    color: var(--project-description-color);
+
+    /* Keep links inside the description reachable above the title link */
+    a {
+      position: relative;
+      z-index: 2;
+    }
+  }
+}
+
+.project.featured-project {
+  gap: var(--space-14);
+  min-height: 96px;
+  padding: var(--space-14);
+
+  .entry-image {
+    /* Keep featured tiles at a fixed size within each layout */
+    --project-icon-size: 56px;
+
+    @media (--layout-hybrid) {
+      --project-icon-size: 50px;
+    }
+  }
+
+  .entry-title {
+    font-size: var(--font-size-18);
+  }
+
+  @media (--layout-hybrid) {
+    gap: var(--space-12);
+    min-height: 0;
+    padding: var(--space-10);
+    border-radius: 9px;
+
+    .entry-title {
+      font-size: var(--font-size-16);
+    }
+  }
+}

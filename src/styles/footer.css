@@ -1,0 +1,28 @@
+/* Site footer */
+
+.site-footer {
+  margin-top: var(--space-30);
+  border-top: 1px solid var(--surface-border-color);
+  padding-block: var(--space-20);
+  text-align: center;
+  p {
+    margin: 0;
+    font-size: var(--font-size-16);
+  }
+
+  /* Use the same size as the surrounding footer text */
+  small {
+    font-size: inherit;
+  }
+  .contact-link-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-10);
+    margin-bottom: var(--space-12);
+  }
+
+  .contact-link {
+    padding: 0;
+  }
+}

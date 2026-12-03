@@ -1,35 +1,33 @@
 <script lang="ts">
   import Entry from '#routes/(entries)/Entry.svelte';
   import EntryDesc from '#routes/(entries)/EntryDesc.svelte';
-  import EntryImage from '#routes/(entries)/EntryImage.svelte';
   import EntryMain from '#routes/(entries)/EntryMain.svelte';
   import EntryTitle from '#routes/(entries)/EntryTitle.svelte';
-  import type { ProjectEntry } from '#routes/types.ts';
-  import { getProjectArchiveOptions } from '../projectArchiveOptions';
+  import Panel from '#routes/Panel.svelte';
+  import type { PanelColor, ProjectEntry } from '#routes/types.ts';
+  import { noopTransition, type TransitionType } from '#routes/transitions.ts';
 
+  // The project and its presentation within the gallery or archive
   interface Props {
     project: ProjectEntry;
+    // The featured panel color; archive rows leave this unset
+    panelColor?: PanelColor;
+    transition?: TransitionType;
   }
 
-  let { project }: Props = $props();
-  const projectOptions = getProjectArchiveOptions();
-  // Svelte 5.55.3 started freezing deriveds whose owner effects are
-  // destroyed/inert. Project cards can remain in the DOM while outroing after a
-  // search removes them, so a local `$derived(projectOptions.transition)` would
-  // belong to the outgoing card and warn as `derived_inert` when Svelte later
-  // reads the transition. Keep this as a plain callback instead: it gives the
-  // transition directive a stable function without latching onto
-  // `noopTransition` as the initial transition value, and it reads the
-  // archive-owned transition callback only when the transition actually starts.
-  const transition = (node: Element) => projectOptions.transition(node);
+  // The card data, optional featured color, and archive row transition
+  let { project, panelColor, transition = noopTransition }: Props = $props();
 </script>
 
-<Entry type="project" id={project.id} {transition}>
-  <EntryImage href={project.direct_url} hiddenFromAccessibility>
-    <img src={project.iconUrl} alt="" width={80} height={80} loading="lazy" />
-  </EntryImage>
+<!-- Both placements use the same content; the heading level follows its group -->
+{#snippet content(heading: 'h3' | 'h4')}
+  <div class="entry-image">
+    <img aria-hidden="true" src={project.iconUrl} alt="" width={80} height={80} loading="lazy" />
+  </div>
   <EntryMain>
-    <EntryTitle href={project.direct_url} type="h4">{project.title}</EntryTitle>
+    <EntryTitle href={project.direct_url} type={heading}>
+      {project.title}
+    </EntryTitle>
 
     {#if project.description}
       <!-- Because the entry description is coming directly from static JSON
@@ -38,4 +36,19 @@
       <EntryDesc>{@html project.description}</EntryDesc>
     {/if}
   </EntryMain>
-</Entry>
+{/snippet}
+
+{#if panelColor}
+  <Panel
+    as="article"
+    class="entry project featured-project"
+    color={panelColor}
+    data-entry-id={project.id}
+  >
+    {@render content('h3')}
+  </Panel>
+{:else}
+  <Entry type="project" id={project.id} {transition}>
+    {@render content('h4')}
+  </Entry>
+{/if}

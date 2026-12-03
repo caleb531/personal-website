@@ -1,0 +1,112 @@
+:root {
+  /* Shared colors for form fields and their surrounding controls */
+  --input-background: var(--palette-slate-900);
+  --input-border-color: var(--palette-slate-400);
+  --input-placeholder-color: var(--text-muted-color);
+}
+
+label {
+  margin-right: var(--space-10);
+  font-family: inherit;
+  font-size: var(--font-size-16);
+  text-align: center;
+}
+
+input[type='text'],
+input[type='search'],
+input[type='number'],
+input[type='password'],
+input[type='email'],
+input[type='tel'],
+input[type='url'] {
+  -webkit-appearance: none;
+  appearance: none;
+  padding: var(--space-8) var(--space-10);
+  color: var(--text-color);
+  background-color: var(--input-background);
+  background-clip: padding-box;
+  border: solid 2px var(--input-border-color);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-m);
+  &::placeholder {
+    color: var(--input-placeholder-color);
+  }
+}
+.search-input-container {
+  /* The inset between the clear button and the edge of the field */
+  --search-clear-inset: var(--space-4);
+  /* The width and height of the clear button icon */
+  --search-clear-icon-size: 20px;
+  /* The space on either side of the clear button icon */
+  --search-clear-padding-inline: var(--space-6);
+
+  display: flex;
+  position: relative;
+  width: fit-content;
+  align-items: center;
+  color: var(--input-placeholder-color);
+  &::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    z-index: 1;
+    width: 18px;
+    height: 18px;
+    background-image: url('/src/images/search.svg');
+    background-position: center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+  input[type='search'] {
+    /*
+    Reserve room for the magnifier on the left and the clear button on the
+    right; the button's padding grows with the root font size
+    */
+    padding-left: 34px;
+    padding-right: calc(
+      var(--search-clear-inset) + var(--search-clear-icon-size) + 2 *
+        var(--search-clear-padding-inline)
+    );
+  }
+
+  /*
+  Hide search input when JavaScript is disabled (source:
+  <https://ryanmulligan.dev/blog/detect-js-support-in-css/>)
+  */
+  @media (scripting: none) {
+    display: none;
+  }
+}
+input[type='search'] {
+  box-shadow: 0 5px 14px var(--shadow-color-light);
+  /* Hide Cancel (X) button on search fields */
+  &::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+.search-input-clear-button {
+  position: absolute;
+  top: var(--search-clear-inset);
+  right: var(--search-clear-inset);
+  height: calc(100% - (2 * var(--search-clear-inset)));
+  border-width: 0;
+  border-radius: 6px;
+  padding: 0 var(--search-clear-padding-inline);
+  background: none;
+  &.hidden {
+    display: none;
+  }
+  &:hover {
+    background-color: var(--surface-background-subtle);
+  }
+  &:hover:active {
+    background-color: var(--surface-border-color);
+  }
+  img {
+    width: var(--search-clear-icon-size);
+    height: var(--search-clear-icon-size);
+    pointer-events: none;
+  }
+}

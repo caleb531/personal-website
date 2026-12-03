@@ -49,3 +49,47 @@ As a UI library, Svelte also proves to be a fantastic foundation for the site. T
 
 [svelte]: https://svelte.dev/
 [sveltekit]: https://kit.svelte.dev/
+
+## Browser tests
+
+The Playwright suite runs page journeys in Chromium against a production build at
+http://127.0.0.1:4173. Use Node 24 and pnpm 12. Install the browser once (on Linux,
+use `pnpm exec playwright install --with-deps chromium`):
+
+```bash
+pnpm exec playwright install chromium
+```
+
+Build before every test run after changing application code or content. Tests
+start their own preview server and require port 4173 to be free; they do not
+reuse an existing server or build automatically. Disable analytics and use the
+local origin when building, matching CI:
+
+```bash
+PUBLIC_ANALYTICS_SITE_ID='' PUBLIC_SITE_ORIGIN=http://127.0.0.1:4173 DISALLOW_BOTS=1 pnpm build
+pnpm test
+pnpm test test/projects.spec.ts
+pnpm test test/project-search.spec.ts
+pnpm test --workers=2
+pnpm test test/navigation.spec.ts --headed
+pnpm test test/navigation.spec.ts --debug
+pnpm exec playwright show-report
+```
+
+Each browser test gets a fresh context. Page checks allow changes to prose,
+paragraph counts, and configured featured groups. Archive and contact expectations
+come from Markdown and JSON; all project entries are checked, while shared card
+rendering and image loading are checked exhaustively on Projects. The homepage
+also checks its featured cards and its archive's search integration.
+
+Search rules use small synthetic fixtures against the real filtering function in
+`test/project-search.spec.ts`, without opening a browser. Browser journeys cover
+search updates, rapid input, result counts, clearing and focus, and navigation.
+External destinations are checked without visiting them. Uncaught browser errors
+and console warnings/errors fail tests. Animations remain enabled; assertions
+wait for the relevant page or result set instead of every document animation.
+
+HTML reports never open automatically. Failed tests retain screenshots and
+traces in `test-results/`; inspect a trace with
+`pnpm exec playwright show-trace test-results/<test-directory>/trace.zip`.
+GitHub Actions uploads reports and results for seven days even when tests fail.

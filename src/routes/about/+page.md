@@ -1,3 +1,7 @@
+[atom]: https://atom.io/
+[vscode]: https://code.visualstudio.com/
+[dotfiles]: https://github.com/caleb531/dotfiles
+
 I'm Caleb Evans, a web developer based in Carlsbad, California. My professional
 career spans the past nine years, although I've been creating for the web since 2010. During that time, I've delivered large e-commerce platforms serving tens
 of thousands of users, as well as sophisticated enterprise rebate systems for
@@ -50,12 +54,8 @@ tend to follow the indentation convention for whichever language I'm writing.
 #### AI
 
 When I need to tackle, for example, massive and unwieldy refactors, I reach for
-the Codex VS Code extension with GPT-5.5. After much experimentation—and some
-disheartening experiences with Sonnet, I've found Codex to be the most
-consistently effective model with an impressive understanding of intent. Of
-course, I'm eager to test the future models that emerge from this nascent,
-volatile AI-driven market.
-
-[atom]: https://atom.io/
-[vscode]: https://code.visualstudio.com/
-[dotfiles]: https://github.com/caleb531/dotfiles
+Codex CLI with one of the latest GPT models. This, combined with the incredibly
+powerful chrome-devtools-mcp, unlocks a versatility that substantially
+accelerates my productivity. Not only can I troubleshoot bizarre and
+intermittent bugs, but I can fully implement and test new functionality with
+thoughtful precision.
