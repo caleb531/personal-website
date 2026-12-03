@@ -6,7 +6,7 @@
   import Header from '#routes/Header.svelte';
   import { pageFade, pageFadeDuration } from '#routes/transitions.ts';
 
-  import '#src/styles/index.scss';
+  import '#src/styles/index.css';
   import '@fontsource-variable/roboto-flex/index.css';
   let { data, children } = $props();
 

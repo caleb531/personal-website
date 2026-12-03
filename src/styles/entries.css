@@ -1,4 +1,4 @@
-// Styling for lists of projects and contact links
+/* Styling for lists of projects and contact links */
 
 .entry {
   display: flex;
@@ -10,8 +10,10 @@
 .entry-image {
   display: inline-block;
   overflow: hidden;
-  // This is key to prevent entry icons/images from being clipped when the
-  // above overflow:hidden is set
+  /*
+  This is key to prevent entry icons/images from being clipped when the
+  above overflow:hidden is set
+  */
   flex-shrink: 0;
   box-shadow: 0 0 10px var(--shadow-color-light);
   a {

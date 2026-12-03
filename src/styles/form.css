@@ -1,5 +1,5 @@
 :root {
-  // Shared colors for form fields and their surrounding controls
+  /* Shared colors for form fields and their surrounding controls */
   --input-background: var(--palette-slate-900);
   --input-border-color: var(--palette-slate-400);
   --input-placeholder-color: var(--text-muted-color);
@@ -35,11 +35,11 @@ input[type='url'] {
   }
 }
 .search-input-container {
-  // The inset between the clear button and the edge of the field
+  /* The inset between the clear button and the edge of the field */
   --search-clear-inset: var(--space-4);
-  // The width and height of the clear button icon
+  /* The width and height of the clear button icon */
   --search-clear-icon-size: 20px;
-  // The space on either side of the clear button icon
+  /* The space on either side of the clear button icon */
   --search-clear-padding-inline: var(--space-6);
 
   display: flex;
@@ -60,8 +60,10 @@ input[type='url'] {
     pointer-events: none;
   }
   input[type='search'] {
-    // Reserve room for the magnifier on the left and the clear button on the
-    // right; the button's padding grows with the root font size
+    /*
+    Reserve room for the magnifier on the left and the clear button on the
+    right; the button's padding grows with the root font size
+    */
     padding-left: 34px;
     padding-right: calc(
       var(--search-clear-inset) + var(--search-clear-icon-size) + 2 *
@@ -69,15 +71,17 @@ input[type='url'] {
     );
   }
 
-  // Hide search input when JavaScript is disabled (source:
-  // <https://ryanmulligan.dev/blog/detect-js-support-in-css/>)
+  /*
+  Hide search input when JavaScript is disabled (source:
+  <https://ryanmulligan.dev/blog/detect-js-support-in-css/>)
+  */
   @media (scripting: none) {
     display: none;
   }
 }
 input[type='search'] {
   box-shadow: 0 5px 14px var(--shadow-color-light);
-  // Hide Cancel (X) button on search fields
+  /* Hide Cancel (X) button on search fields */
   &::-webkit-search-cancel-button {
     display: none;
   }

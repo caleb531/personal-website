@@ -1,6 +1,6 @@
-// Font variables
+/* Font variables */
 :root {
-  // Basic font characteristics
+  /* Basic font characteristics */
   --font-family-sans-serif:
     'Roboto Flex Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
     sans-serif;
@@ -10,7 +10,7 @@
   --line-height-m: 1.4;
   --line-height-l: 1.5;
 
-  // Base type scale; names give the pixel size at a 16px root
+  /* Base type scale; names give the pixel size at a 16px root */
   --font-size-12: 0.75rem;
   --font-size-14: 0.875rem;
   --font-size-15: 0.9375rem;
@@ -29,22 +29,22 @@
   --font-size-48: 3rem;
   --font-size-52: 3.25rem;
 
-  // Shared text roles
+  /* Shared text roles */
 
-  // Paragraphs and list items in page content
+  /* Paragraphs and list items in page content */
   --font-size-prose: var(--font-size-20);
-  // Default first-level heading size
+  /* Default first-level heading size */
   --font-size-h1: var(--font-size-46);
-  // Default second-level heading size
+  /* Default second-level heading size */
   --font-size-h2: var(--font-size-40);
-  // Default third-level heading size
+  /* Default third-level heading size */
   --font-size-h3: var(--font-size-26);
-  // Default fourth-level heading size
+  /* Default fourth-level heading size */
   --font-size-h4: var(--font-size-22);
-  // Default fifth-level heading size
+  /* Default fifth-level heading size */
   --font-size-h5: var(--font-size-16);
-  // Default sixth-level heading size
+  /* Default sixth-level heading size */
   --font-size-h6: var(--font-size-15);
-  // The default size for descriptions in shared entries
+  /* The default size for descriptions in shared entries */
   --font-size-entry-desc: var(--font-size-18);
 }

@@ -1,7 +1,10 @@
+import postcssMixins from '@csstools/postcss-mixins';
 import adapterStatic from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { mdsvex } from 'mdsvex';
+import postcssCustomMedia from 'postcss-custom-media';
+import postcssNesting from 'postcss-nesting';
 import type { UserConfig } from 'vite';
 import { imagetools } from 'vite-imagetools';
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
@@ -76,6 +79,24 @@ const config: UserConfig = {
       ]
     })
   ],
+  css: {
+    postcss: {
+      plugins: [
+        // Expand @apply calls and their @contents blocks from @mixin
+        // definitions; remove the draft directives; see
+        // <https://drafts.csswg.org/css-mixins/#mixin-rule>
+        postcssMixins({ preserve: false }),
+        // Replace named @custom-media breakpoints with ordinary media
+        // conditions; see
+        // <https://www.w3.org/TR/mediaqueries-5/#at-ruledef-custom-media>
+        postcssCustomMedia({ preserve: false }),
+        // Flatten standard CSS nesting after expanding mixins and media aliases
+        // so browsers receive selectors without native nesting; see
+        // <https://www.w3.org/TR/css-nesting-1/>
+        postcssNesting()
+      ]
+    }
+  },
   build: {
     // Allow us to conditionally enable sourcemaps on a per-environment basis
     // (this does not apply to development mode, since we are not building)

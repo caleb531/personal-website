@@ -1,10 +1,8 @@
-@use 'responsive' as *;
-
 .home-intro {
-  // The two solid colors used by the hero background gradient
+  /* The two solid colors used by the hero background gradient */
   --hero-background-color-start: var(--palette-slate-850);
   --hero-background-color-end: var(--palette-slate-700);
-  // The text takes the first column; the portrait spans both rows
+  /* The text takes the first column; the portrait spans both rows */
   --panel-background: linear-gradient(
     110deg,
     var(--hero-background-color-start) 45%,
@@ -12,9 +10,9 @@
   );
   --panel-border-color: var(--palette-slate-500);
   --panel-radius: 18px;
-  // The portrait column stays the same width within each layout
+  /* The portrait column stays the same width within each layout */
   --home-intro-portrait-size: 220px;
-  // Make the period and other strong text more prominent
+  /* Make the period and other strong text more prominent */
   --strong-color: var(--palette-blue-300);
   --link-color: var(--strong-color);
 
@@ -24,7 +22,7 @@
   gap: var(--space-20) var(--space-40);
   align-items: flex-start;
   padding: var(--space-24) var(--space-32);
-  // Let enlarged text wrap even when a single word is wider than its column
+  /* Let enlarged text wrap even when a single word is wider than its column */
   overflow-wrap: anywhere;
 
   h2 {
@@ -36,7 +34,7 @@
     line-height: 0.99;
     letter-spacing: -0.045em;
 
-    // Keep the headline's weight and tracking on emphasized text
+    /* Keep the headline's weight and tracking on emphasized text */
     strong {
       font-weight: inherit;
       letter-spacing: inherit;
@@ -52,7 +50,7 @@
     font-weight: var(--font-weight-normal);
   }
 
-  @include layout(hybrid) {
+  @media (--layout-hybrid) {
     --panel-radius: 13px;
     --home-intro-portrait-size: 128px;
 
@@ -70,13 +68,13 @@
     }
   }
 
-  @include layout(compact) {
+  @media (--layout-compact) {
     --home-intro-portrait-size: 88px;
 
     gap: var(--space-16);
     padding: var(--space-16);
 
-    // Give the heading the full row when it is too narrow to share the portrait
+    /* Give the heading the full row when it is too narrow to share the portrait */
     h2 {
       grid-column: span 2;
       font-size: var(--font-size-40);
@@ -90,7 +88,7 @@
 }
 
 .home-intro-photo {
-  // The border around the portrait in the hero
+  /* The border around the portrait in the hero */
   --portrait-border-color: var(--palette-slate-300);
 
   grid-area: 1 / 2 / 3;
@@ -99,11 +97,11 @@
   border: 1px solid var(--portrait-border-color);
   border-radius: 12px;
 
-  @include layout(hybrid) {
+  @media (--layout-hybrid) {
     border-radius: 8px;
   }
 
-  @include layout(compact) {
+  @media (--layout-compact) {
     grid-area: 2 / 2;
   }
 }
@@ -113,7 +111,7 @@
   padding-top: var(--space-24);
   border-top: 1px solid var(--surface-border-color);
 
-  @include layout(hybrid) {
+  @media (--layout-hybrid) {
     margin-top: var(--space-20);
     padding-top: var(--space-16);
   }

@@ -1,4 +1,4 @@
-// Site footer
+/* Site footer */
 
 .site-footer {
   margin-top: var(--space-30);
@@ -10,7 +10,7 @@
     font-size: var(--font-size-16);
   }
 
-  // Use the same size as the surrounding footer text
+  /* Use the same size as the surrounding footer text */
   small {
     font-size: inherit;
   }

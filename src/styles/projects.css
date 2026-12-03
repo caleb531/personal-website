@@ -1,7 +1,4 @@
-@use 'colors';
-@use 'responsive' as *;
-
-// Prevent scroll jumps when no results are returned from a project search
+/* Prevent scroll jumps when no results are returned from a project search */
 [data-page-id='home'],
 [data-page-id='projects'] {
   min-height: 1200px;
@@ -24,7 +21,7 @@
     font-size: var(--font-size-16);
   }
 
-  @include layout(hybrid) {
+  @media (--layout-hybrid) {
     margin-top: var(--space-20);
 
     h2 {
@@ -42,7 +39,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-16);
 
-  @include layout(hybrid) {
+  @media (--layout-hybrid) {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-8);
   }
@@ -64,7 +61,7 @@
     margin: 0;
   }
 
-  @include layout(hybrid) {
+  @media (--layout-hybrid) {
     grid-template-areas:
       'title count'
       'description description'
@@ -78,10 +75,10 @@
   font-weight: 750;
   line-height: 1.1;
   letter-spacing: -0.03em;
-  // Allow the heading to reflow beside the result count at larger text sizes
+  /* Allow the heading to reflow beside the result count at larger text sizes */
   overflow-wrap: anywhere;
 
-  @include layout(hybrid) {
+  @media (--layout-hybrid) {
     font-size: var(--font-size-28);
   }
 }
@@ -95,7 +92,7 @@
   color: var(--text-muted-color);
   font-size: var(--font-size-16);
 
-  @include layout(hybrid) {
+  @media (--layout-hybrid) {
     font-size: var(--font-size-15);
   }
 }
@@ -112,7 +109,7 @@
     min-height: 49px;
     font-size: var(--font-size-16);
 
-    @include layout(hybrid) {
+    @media (--layout-hybrid) {
       min-height: 44px;
     }
   }
@@ -136,18 +133,18 @@
     letter-spacing: normal;
   }
 
-  @include layout(hybrid) {
+  @media (--layout-hybrid) {
     font-size: var(--font-size-14);
   }
 }
 
-// Preserve the configured category order within each column
+/* Preserve the configured category order within each column */
 .project-category-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--space-16);
 
-  @include layout(hybrid) {
+  @media (--layout-hybrid) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -181,7 +178,7 @@
 }
 
 .project.entry {
-  // Shared colors for project icons and descriptions in both placements
+  /* Shared colors for project icons and descriptions in both placements */
   --project-icon-background: var(--palette-white);
   --project-description-color: var(--palette-white-alpha-65);
 
@@ -190,14 +187,16 @@
   align-items: center;
   gap: var(--space-10);
 
-  @include colors.supports-relative-oklab {
-    // Keep project icons pale while retaining the enclosing panel's tint
-    // Use OKLab to avoid the low-chroma OKLCH bug in Chromium
-    // See <https://crbug.com/581485540>
+  @apply --supports-relative-oklab {
+    /*
+    Keep project icons pale while retaining the enclosing panel's tint
+    Use OKLab to avoid the low-chroma OKLCH bug in Chromium
+    See <https://crbug.com/581485540>
+    */
     --project-icon-background: oklab(
       from var(--panel-background-color) 0.93 calc(a * 0.6) calc(b * 0.6)
     );
-    // Keep descriptions softer than the panel's supporting header text
+    /* Keep descriptions softer than the panel's supporting header text */
     --project-description-color: oklab(from var(--project-icon-background) l a b / 0.75);
   }
 
@@ -208,7 +207,7 @@
   }
 
   .entry-image {
-    // Keep icon tiles square using the same dimensions in both placements
+    /* Keep icon tiles square using the same dimensions in both placements */
     --project-icon-size: 50px;
     width: var(--project-icon-size);
     height: var(--project-icon-size);
@@ -236,13 +235,15 @@
 
     a {
       color: var(--text-color);
-      // Keep the underline present so its color can fade in and out
+      /* Keep the underline present so its color can fade in and out */
       text-decoration: underline transparent;
       text-underline-offset: 0.15em;
       transition-property: box-shadow, text-decoration-color;
 
-      // Cover the article with the title link’s hit area so clicks and the
-      // browser’s link menu work across the card; description links sit above it
+      /*
+      Cover the article with the title link’s hit area so clicks and the
+      browser’s link menu work across the card; description links sit above it
+      */
       &::after {
         content: '';
         position: absolute;
@@ -258,7 +259,7 @@
       &:focus-visible {
         box-shadow: none;
 
-        // Draw the ring on the card's hit area so its shadow can transition
+        /* Draw the ring on the card's hit area so its shadow can transition */
         &::after {
           box-shadow: 0 0 0 2px var(--focus-color);
         }
@@ -267,7 +268,7 @@
       @media (prefers-reduced-motion: reduce) {
         transition-property: box-shadow;
 
-        // Keep the card's focus ring immediate when motion is reduced
+        /* Keep the card's focus ring immediate when motion is reduced */
         &::after {
           transition-duration: 0s;
         }
@@ -281,7 +282,7 @@
     line-height: 1.3;
     color: var(--project-description-color);
 
-    // Keep links inside the description reachable above the title link
+    /* Keep links inside the description reachable above the title link */
     a {
       position: relative;
       z-index: 2;
@@ -295,10 +296,10 @@
   padding: var(--space-14);
 
   .entry-image {
-    // Keep featured tiles at a fixed size within each layout
+    /* Keep featured tiles at a fixed size within each layout */
     --project-icon-size: 56px;
 
-    @include layout(hybrid) {
+    @media (--layout-hybrid) {
       --project-icon-size: 50px;
     }
   }
@@ -307,7 +308,7 @@
     font-size: var(--font-size-18);
   }
 
-  @include layout(hybrid) {
+  @media (--layout-hybrid) {
     gap: var(--space-12);
     min-height: 0;
     padding: var(--space-10);

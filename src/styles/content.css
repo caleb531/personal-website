@@ -1,4 +1,4 @@
-// Page content styling
+/* Page content styling */
 
 h1,
 h2,
@@ -52,7 +52,7 @@ a {
   }
 }
 
-// Style strong text as an accent without changing the text's footprint
+/* Style strong text as an accent without changing the text's footprint */
 strong {
   padding: 0;
   background-color: transparent;
@@ -61,7 +61,7 @@ strong {
   color: var(--strong-color);
 }
 
-// Style semantically-neutral bold text as simply colored text
+/* Style semantically-neutral bold text as simply colored text */
 b {
   color: var(--strong-color);
 }

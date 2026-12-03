@@ -11,7 +11,7 @@ button {
   border-radius: var(--panel-radius, 5px);
 }
 
-// Put the shared focus ring on the controls that can receive focus
+/* Put the shared focus ring on the controls that can receive focus */
 a:focus-visible,
 a:focus-visible::after,
 button:focus-visible {
@@ -37,16 +37,18 @@ textarea {
   }
 }
 
-// Hide some labels from the UI but still be readable by screen readers
+/* Hide some labels from the UI but still be readable by screen readers */
 .accessibility-only {
   position: absolute;
   top: -1000px;
   left: -10000px;
 }
 
-// For screen readers, adding a hidden "Skip to Main Content" link at the top of
-// the page can help screen reader users jump to the page content; for more, see
-// <https://accessibility.oit.ncsu.edu/it-accessibility-at-nc-state/developers/accessibility-handbook/mouse-and-keyboard-events/skip-to-main-content/>
+/*
+For screen readers, adding a hidden "Skip to Main Content" link at the top of
+the page can help screen reader users jump to the page content; for more, see
+<https://accessibility.oit.ncsu.edu/it-accessibility-at-nc-state/developers/accessibility-handbook/mouse-and-keyboard-events/skip-to-main-content/>
+*/
 a.skip-to-main-content {
   opacity: 0;
   z-index: 1000;
@@ -76,8 +78,10 @@ a.skip-to-main-content {
   }
 }
 
-// Per <https://github.com/sveltejs/kit/issues/11993>, move the Svelte announcer
-// inline styles to a CSS stylesheet to eliminate CSP issues
+/*
+Per <https://github.com/sveltejs/kit/issues/11993>, move the Svelte announcer
+inline styles to a CSS stylesheet to eliminate CSP issues
+*/
 #svelte-announcer {
   position: absolute;
   left: 0;
@@ -88,7 +92,9 @@ a.skip-to-main-content {
   white-space: nowrap;
   width: 1px;
   height: 1px;
-  // Override the font-size:0 declaration on the <body> to ensure that the
-  // Svelte announcer is visible in the accessibility tree
+  /*
+  Override the font-size:0 declaration on the <body> to ensure that the
+  Svelte announcer is visible in the accessibility tree
+  */
   font-size: var(--font-size-16);
 }
