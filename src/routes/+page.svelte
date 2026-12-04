@@ -59,16 +59,14 @@
   </section>
 {/each}
 
-<div class="home-project-archive">
-  <ProjectArchive projects={data.projects} title="All Projects">
-    {#snippet description()}
-      Below is my complete collection of personal projects, grouped by category.
-      <br />
-      {#if linkedInUrl}
-        For my professional work, please see my
-        <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-        <a href={linkedInUrl}>LinkedIn</a>.
-      {/if}
-    {/snippet}
-  </ProjectArchive>
-</div>
+<ProjectArchive class="home-project-archive" projects={data.projects} title="All Projects">
+  {#snippet description()}
+    Below is my complete collection of personal projects, grouped by category.
+    <br />
+    {#if linkedInUrl}
+      For my professional work, please see my
+      <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+      <a href={linkedInUrl}>LinkedIn</a>.
+    {/if}
+  {/snippet}
+</ProjectArchive>

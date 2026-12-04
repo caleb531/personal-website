@@ -12,6 +12,7 @@
 
   // The archive content supplied by the homepage or the projects page
   interface Props {
+    class?: string;
     projects: ProjectEntry[];
     title: string;
     description: Snippet;
@@ -20,8 +21,7 @@
   // The categories in the order and columns configured in the project data
   const categoriesByColumn = projectMetadata.categoriesByColumn as ProjectCategoryData[][];
 
-  // The full catalog and the heading and description for this archive
-  let { projects, title, description }: Props = $props();
+  let { class: className, projects, title, description }: Props = $props();
 
   // A unique heading ID keeps the two archives distinct while routes crossfade
   const archiveId = $props.id();
@@ -49,7 +49,7 @@
   };
 </script>
 
-<section class="project-archive" aria-labelledby={archiveId}>
+<section class={['project-archive', className]} aria-labelledby={archiveId}>
   <header class="project-archive-header">
     <h2 id={archiveId}>{title}</h2>
     <p class="project-archive-description">{@render description()}</p>
