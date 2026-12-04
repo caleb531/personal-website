@@ -51,7 +51,7 @@
     /* Keep the underline present so its color can fade in and out */
     text-decoration: underline transparent;
     text-underline-offset: 0.3em;
-    transition-property: opacity, box-shadow, color, text-decoration-color;
+    transition-property: opacity, outline-color, color, text-decoration-color;
 
     &[aria-current='page'],
     &:hover {
@@ -61,7 +61,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      transition-property: opacity, box-shadow;
+      transition-property: opacity, outline-color;
     }
   }
 

@@ -9,22 +9,42 @@ button {
   transition-duration: var(--focus-transition-duration);
   transition-timing-function: var(--focus-transition-timing-function);
   border-radius: var(--panel-radius, 5px);
+  outline: 2px solid transparent;
+  outline-offset: 0;
 }
 
 /* Put the shared focus ring on the controls that can receive focus */
 a:focus-visible,
 a:focus-visible::after,
 button:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--focus-color);
+  outline-color: var(--focus-color);
+}
+
+/*
+Hide unfocused outlines because forced colors mode can override transparency
+with a solid color
+*/
+@media (forced-colors: active) {
+  a,
+  a::after,
+  button {
+    outline-style: none;
+    outline-color: var(--focus-color);
+  }
+
+  a:focus-visible,
+  a:focus-visible::after,
+  button:focus-visible {
+    outline-style: solid;
+  }
 }
 
 a,
 a::after {
-  transition-property: color, opacity, box-shadow, text-decoration-color;
+  transition-property: color, opacity, outline-color, text-decoration-color;
 }
 button {
-  transition-property: background-color, opacity, box-shadow;
+  transition-property: background-color, opacity, outline-color;
 }
 input,
 textarea {
@@ -54,7 +74,7 @@ a.skip-to-main-content {
   z-index: 1000;
   transition:
     opacity var(--focus-transition-duration) var(--focus-transition-timing-function),
-    box-shadow var(--focus-transition-duration) var(--focus-transition-timing-function),
+    outline-color var(--focus-transition-duration) var(--focus-transition-timing-function),
     top var(--focus-transition-duration) var(--focus-transition-timing-function)
       var(--focus-transition-duration),
     left var(--focus-transition-duration) var(--focus-transition-timing-function)
@@ -74,7 +94,7 @@ a.skip-to-main-content {
     left: var(--space-10);
     transition:
       opacity var(--focus-transition-duration) var(--focus-transition-timing-function),
-      box-shadow var(--focus-transition-duration) var(--focus-transition-timing-function);
+      outline-color var(--focus-transition-duration) var(--focus-transition-timing-function);
   }
 }
 

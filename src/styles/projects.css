@@ -238,7 +238,7 @@
       /* Keep the underline present so its color can fade in and out */
       text-decoration: underline transparent;
       text-underline-offset: 0.15em;
-      transition-property: box-shadow, text-decoration-color;
+      transition-property: text-decoration-color;
 
       /*
       Cover the article with the title link’s hit area so clicks and the
@@ -257,16 +257,12 @@
       }
 
       &:focus-visible {
-        box-shadow: none;
-
-        /* Draw the ring on the card's hit area so its shadow can transition */
-        &::after {
-          box-shadow: 0 0 0 2px var(--focus-color);
-        }
+        /* Keep the shared outline on the card's hit area */
+        outline-style: none;
       }
 
       @media (prefers-reduced-motion: reduce) {
-        transition-property: box-shadow;
+        transition-property: none;
 
         /* Keep the card's focus ring immediate when motion is reduced */
         &::after {
