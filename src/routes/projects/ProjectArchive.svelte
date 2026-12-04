@@ -50,7 +50,7 @@
 </script>
 
 <section class="project-archive" aria-labelledby={archiveId}>
-  <div class="project-archive-header">
+  <header class="project-archive-header">
     <h2 id={archiveId}>{title}</h2>
     <p class="project-archive-description">{@render description()}</p>
     <form class="project-search-form" onsubmit={(event) => event.preventDefault()}>
@@ -69,7 +69,7 @@
         No Matching Projects
       {/if}
     </p>
-  </div>
+  </header>
   <div class="project-category-columns">
     {#each categoriesByColumn as categories, categoryIndex (categoryIndex)}
       <div class="project-category-column">
