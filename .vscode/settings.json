@@ -4,7 +4,7 @@
   "[svelte]": {
     "editor.defaultFormatter": "svelte.svelte-vscode"
   },
-  "[javascript][javascriptreact][typescript][typescriptreact][svelte]": {
+  "[javascript][typescript][svelte]": {
     "editor.codeActionsOnSave": {
       "source.organizeImports": "explicit"
     }
