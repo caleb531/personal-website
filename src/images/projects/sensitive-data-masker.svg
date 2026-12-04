@@ -12,17 +12,17 @@
 			<stop offset="52%" stop-color="#999aa2" />
 			<stop offset="100%" stop-color="#666873" />
 		</linearGradient>
-		<path id="x" d="M -1.75,-2 L 1.75,2 M -1.75,2 L 1.75,-2" fill="none" />
-		<g id="dollar-sign" fill="none">
+		<path id="masker-x" d="M -1.75,-2 L 1.75,2 M -1.75,2 L 1.75,-2" fill="none" />
+		<g id="masker-dollar-sign" fill="none">
 			<line x1="5" y1="15" x2="5" y2="23" />
 			<path d="M 3.5,21.5 Q 4,22 5,22 A 1,1 0,0,0 5.5,19 L 5,19 A 1,1 0,0,1 4.5,16 L 5,16 Q 6,16 6.5,16.5" />
 		</g>
 	</defs>
 	<g stroke-linecap="round" stroke-width="1">
 		<!-- whole number -->
-		<use xlink:href="#x" x="12" y="20" transform="scale(2.25) translate(-2.5,-12.2)" stroke="url(#masker-dark-gradient)" />
+		<use xlink:href="#master-x" x="12" y="20" transform="scale(2.25) translate(-2.5,-12.2)" stroke="url(#masker-dark-gradient)" />
 		<!-- dollar sign -->
-		<use xlink:href="#dollar-sign" x="0" y="0" transform="scale(2) translate(0,-11)" stroke="url(#masker-gray-gradient)" />
+		<use xlink:href="#masker-dollar-sign" x="0" y="0" transform="scale(2) translate(0,-11)" stroke="url(#masker-gray-gradient)" />
 
 	</g>
 </svg>
