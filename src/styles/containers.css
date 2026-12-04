@@ -54,7 +54,3 @@ article.page {
   grid-area: 1 / 1;
   min-width: 0;
 }
-
-.page-content.home-page {
-  max-width: none;
-}
