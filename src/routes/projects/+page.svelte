@@ -8,7 +8,7 @@
 
 <ProjectArchive projects={data.projects} title={data.title}>
   {#snippet description()}
-    This is a collection of projects I've developed in my spare time including one-pager web apps,
-    Python programs, and JavaScript libraries.
+    This is a comprehensive collection of all the projects I've developed in my spare time,
+    including web apps, Python tools, Chrome extensions, JavaScript libraries, and much more.
   {/snippet}
 </ProjectArchive>

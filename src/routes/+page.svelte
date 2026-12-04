@@ -62,11 +62,10 @@
 <div class="home-project-archive">
   <ProjectArchive projects={data.projects} title="All Projects">
     {#snippet description()}
-      Below is my full collection of personal projects, consisting of single-page apps, CLI tools,
-      and full-on libraries.
+      Below is my complete collection of personal projects, grouped by category.
       <br />
       {#if linkedInUrl}
-        For an overview of my professional work, see my
+        For my professional work, please see my
         <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
         <a href={linkedInUrl}>LinkedIn</a>.
       {/if}
