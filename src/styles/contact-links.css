@@ -9,7 +9,6 @@
 }
 
 .contact-link .entry-image {
-  box-shadow: none;
   filter: drop-shadow(0 0 5px var(--shadow-color-light));
   a {
     --icon-size: 64px;
