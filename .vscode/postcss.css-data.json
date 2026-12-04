@@ -1,0 +1,9 @@
+{
+  "version": 1.1,
+  "atDirectives": [
+    { "name": "@apply", "description": "Apply a CSS mixin." },
+    { "name": "@contents", "description": "Insert the contents supplied by the mixin caller." },
+    { "name": "@custom-media", "description": "Define a reusable media query alias." },
+    { "name": "@mixin", "description": "Define a reusable CSS mixin." }
+  ]
+}

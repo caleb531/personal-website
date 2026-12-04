@@ -10,5 +10,6 @@
     }
   },
   "workbench.editor.labelFormat": "short",
+  "css.customData": [".vscode/postcss.css-data.json"],
   "eslint.validate": ["javascript", "typescript", "svelte"]
 }
