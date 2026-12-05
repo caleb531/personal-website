@@ -20,7 +20,7 @@
 	</defs>
 	<g stroke-linecap="round" stroke-width="1">
 		<!-- whole number -->
-		<use xlink:href="#master-x" x="12" y="20" transform="scale(2.25) translate(-2.5,-12.2)" stroke="url(#masker-dark-gradient)" />
+		<use xlink:href="#masker-x" x="12" y="20" transform="scale(2.25) translate(-2.5,-12.2)" stroke="url(#masker-dark-gradient)" />
 		<!-- dollar sign -->
 		<use xlink:href="#masker-dollar-sign" x="0" y="0" transform="scale(2) translate(0,-11)" stroke="url(#masker-gray-gradient)" />
 
