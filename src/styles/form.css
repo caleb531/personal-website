@@ -6,7 +6,7 @@
 }
 
 label {
-  margin-right: var(--space-10);
+  margin-inline-end: var(--space-10);
   font-family: inherit;
   font-size: var(--font-size-16);
   text-align: center;
@@ -50,7 +50,7 @@ input[type='url'] {
   &::before {
     content: '';
     position: absolute;
-    left: 11px;
+    inset-inline-start: 11px;
     z-index: 1;
     width: 18px;
     height: 18px;
@@ -61,11 +61,11 @@ input[type='url'] {
   }
   input[type='search'] {
     /*
-    Reserve room for the magnifier on the left and the clear button on the
-    right; the button's padding grows with the root font size
+    Reserve room at the inline start for the magnifier and at the inline end
+    for the clear button; the button's padding grows with the root font size
     */
-    padding-left: 34px;
-    padding-right: calc(
+    padding-inline-start: 34px;
+    padding-inline-end: calc(
       var(--search-clear-inset) + var(--search-clear-icon-size) + 2 *
         var(--search-clear-padding-inline)
     );
@@ -88,8 +88,8 @@ input[type='search'] {
 }
 .search-input-clear-button {
   position: absolute;
-  top: var(--search-clear-inset);
-  right: var(--search-clear-inset);
+  inset-block-start: var(--search-clear-inset);
+  inset-inline-end: var(--search-clear-inset);
   height: calc(100% - (2 * var(--search-clear-inset)));
   border-width: 0;
   border-radius: 6px;

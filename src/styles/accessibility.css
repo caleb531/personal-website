@@ -57,28 +57,22 @@ textarea {
   }
 }
 
-/* Hide some labels from the UI but still be readable by screen readers */
-.accessibility-only {
-  position: absolute;
-  top: -1000px;
-  left: -10000px;
-}
-
 /*
 For screen readers, adding a hidden "Skip to Main Content" link at the top of
 the page can help screen reader users jump to the page content; for more, see
 <https://accessibility.oit.ncsu.edu/it-accessibility-at-nc-state/developers/accessibility-handbook/mouse-and-keyboard-events/skip-to-main-content/>
 */
 a.skip-to-main-content {
+  position: absolute;
+  inset-block-start: var(--space-10);
+  inset-inline-start: var(--space-10);
+  /* Keep the hidden link in the tab order without covering pointer targets */
   opacity: 0;
+  pointer-events: none;
   z-index: 1000;
   transition:
     opacity var(--focus-transition-duration) var(--focus-transition-timing-function),
-    outline-color var(--focus-transition-duration) var(--focus-transition-timing-function),
-    top var(--focus-transition-duration) var(--focus-transition-timing-function)
-      var(--focus-transition-duration),
-    left var(--focus-transition-duration) var(--focus-transition-timing-function)
-      var(--focus-transition-duration);
+    outline-color var(--focus-transition-duration) var(--focus-transition-timing-function);
   background-clip: padding-box;
   border-radius: 10px;
   padding: var(--space-12) var(--space-20);
@@ -90,11 +84,7 @@ a.skip-to-main-content {
   filter: drop-shadow(0 1px 10px var(--shadow-color-light));
   &:focus-visible {
     opacity: 1;
-    top: var(--space-10);
-    left: var(--space-10);
-    transition:
-      opacity var(--focus-transition-duration) var(--focus-transition-timing-function),
-      outline-color var(--focus-transition-duration) var(--focus-transition-timing-function);
+    pointer-events: auto;
   }
 }
 

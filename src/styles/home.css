@@ -43,7 +43,7 @@
 
   p {
     align-self: start;
-    max-width: 34rem;
+    max-inline-size: 34rem;
     margin: 0;
     color: var(--text-muted-color);
     font-size: var(--font-size-18);

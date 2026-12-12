@@ -124,7 +124,7 @@
   margin: 0;
   color: var(--text-muted-color);
   font-size: var(--font-size-15);
-  text-align: right;
+  text-align: end;
 
   strong {
     margin: 0;
